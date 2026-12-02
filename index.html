@@ -1,136 +1,313 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>bluemli cloudworks — AI-native solutions, crafted in Switzerland</title>
-  <meta name="description" content="bluemli cloudworks is an AI-native one-person company in Switzerland. We design and build intelligent workflows, automations and software." />
+  <title>bluemli cloudworks — AI-native Firma. Macher von horaria.</title>
+  <meta name="description" content="bluemli cloudworks ist eine AI-native Einzelfirma in der Schweiz. Wir bauen horaria, die Planungsplattform für den öffentlichen Verkehr, und beraten Unternehmen bei KI-Workflows, Automatisierung und Software." />
   <style>
     :root {
-      --bg: #0b1020;
-      --fg: #e8ecf6;
-      --muted: #93a0bd;
-      --accent: #7aa2ff;
-      --accent-2: #b48cff;
-      --card: #121a30;
-      --line: #22304f;
+      --paper: #faf7f1;
+      --paper-soft: #f3efe6;
+      --ink: #1c1a17;
+      --ink-soft: #57524a;
+      --ink-faint: #8b857a;
+      --line: #e2dccf;
+      --blue: #2b4acb;
+      --blue-deep: #1e3591;
+      --amber: #f59e0b;
+      --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(1200px 600px at 70% -10%, #1a2447 0%, var(--bg) 55%) fixed, var(--bg);
-      color: var(--fg);
-      line-height: 1.6;
-      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 28px; }
+
+    /* ---------- Header ---------- */
     header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 28px 0;
+      padding: 26px 0; border-bottom: 1px solid var(--line);
     }
-    .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.5px; }
-    .logo .bluemli { color: var(--accent); }
-    .logo .cloudworks { color: var(--fg); font-weight: 400; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-size: 1.15rem; letter-spacing: 0.2px; }
+    .brand-name b { font-weight: 700; }
+    .brand-name span { font-weight: 400; color: var(--ink-soft); }
     nav a {
-      color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 0.95rem;
+      color: var(--ink-soft); text-decoration: none; margin-left: 26px;
+      font-size: 0.92rem;
     }
-    nav a:hover { color: var(--fg); }
-    .hero { padding: 96px 0 72px; }
-    .hero .kicker {
-      color: var(--accent); font-size: 0.85rem; text-transform: uppercase;
-      letter-spacing: 2px; margin-bottom: 16px;
+    nav a:hover { color: var(--blue); }
+    @media (max-width: 640px) { nav a { margin-left: 14px; font-size: 0.85rem; } }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 96px 0 80px; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2.5px;
+      color: var(--blue); margin-bottom: 22px;
     }
-    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 20px; }
-    .hero h1 .grad {
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
+    .kicker::before { content: ""; width: 26px; height: 1.5px; background: var(--blue); }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5.4vw, 3.4rem);
+      line-height: 1.12; letter-spacing: -0.02em; font-weight: 700;
+      max-width: 16ch; margin-bottom: 24px;
     }
-    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 620px; }
-    .cta {
-      display: inline-block; margin-top: 32px; padding: 12px 28px;
-      border-radius: 8px; background: var(--accent); color: #0b1020;
-      font-weight: 600; text-decoration: none;
+    .hero h1 em { font-style: normal; color: var(--blue); }
+    .hero p { color: var(--ink-soft); font-size: 1.12rem; max-width: 58ch; }
+    .hero .meta {
+      margin-top: 34px; font-size: 0.88rem; color: var(--ink-faint);
+      display: flex; gap: 22px; flex-wrap: wrap;
     }
-    .cta:hover { filter: brightness(1.1); }
-    section { padding: 56px 0; border-top: 1px solid var(--line); }
-    h2 { font-size: 1.5rem; margin-bottom: 24px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .hero .meta span::before { content: "· "; color: var(--amber); font-weight: 700; }
+    .hero .meta span:first-child::before { content: ""; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    .sec-head {
+      display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px;
+    }
+    .sec-num {
+      font-size: 0.85rem; color: var(--amber); font-weight: 700; letter-spacing: 1px;
+    }
+    .sec-head h2 { font-size: 1.55rem; letter-spacing: -0.01em; }
+
+    /* ---------- Produkt ---------- */
+    .product-card {
+      display: grid; grid-template-columns: 200px 1fr; gap: 40px;
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 44px; align-items: center;
+    }
+    @media (max-width: 720px) { .product-card { grid-template-columns: 1fr; gap: 24px; padding: 28px; } }
+    .product-logo {
+      background: var(--paper-soft); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; padding: 28px 18px;
+    }
+    .product-logo img { width: 100%; max-width: 150px; height: auto; }
+    .product-card h3 { font-size: 1.3rem; margin-bottom: 6px; }
+    .product-tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--blue-deep);
+      background: #e8edff; border-radius: 999px; padding: 4px 12px; margin-bottom: 14px;
+    }
+    .product-card p { color: var(--ink-soft); margin-bottom: 10px; max-width: 56ch; }
+    .product-modules {
+      list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px;
+    }
+    .product-modules li {
+      font-size: 0.82rem; color: var(--ink-soft);
+      border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px;
+      background: var(--paper);
+    }
+    .product-modules li.live { border-color: var(--amber); color: var(--ink); }
+    .btn {
+      display: inline-block; padding: 11px 26px; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-deep); }
+    .btn-ghost { color: var(--blue); border: 1px solid var(--blue); margin-left: 10px; }
+    .btn-ghost:hover { background: #eef2ff; }
+
+    /* ---------- Dienstleistungen ---------- */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
     .card {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: 12px; padding: 24px;
+      background: #fff; border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 28px;
     }
-    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--accent); }
-    .card p { color: var(--muted); font-size: 0.95rem; }
+    .card h3 { font-size: 1.02rem; margin-bottom: 10px; }
+    .card h3::before { content: "→ "; color: var(--amber); }
+    .card p { color: var(--ink-soft); font-size: 0.94rem; }
+
+    /* ---------- Prinzipien ---------- */
+    .principles { list-style: none; }
+    .principles li {
+      display: grid; grid-template-columns: 220px 1fr; gap: 24px;
+      padding: 22px 0; border-bottom: 1px solid var(--line);
+    }
+    .principles li:last-child { border-bottom: none; }
+    .principles b { font-size: 1rem; }
+    .principles p { color: var(--ink-soft); font-size: 0.95rem; }
+    @media (max-width: 640px) { .principles li { grid-template-columns: 1fr; gap: 6px; } }
+
+    /* ---------- Über ---------- */
+    .about p { color: var(--ink-soft); max-width: 62ch; margin-bottom: 14px; }
+    .about .flower-note {
+      background: var(--paper-soft); border-left: 3px solid var(--amber);
+      padding: 18px 22px; border-radius: 0 10px 10px 0; margin-top: 22px;
+      font-size: 0.95rem; color: var(--ink-soft);
+    }
+
+    /* ---------- Kontakt / Footer ---------- */
+    .contact a { color: var(--blue); text-decoration: none; }
+    .contact a:hover { text-decoration: underline; }
     footer {
-      border-top: 1px solid var(--line); padding: 32px 0 48px;
-      color: var(--muted); font-size: 0.85rem;
+      border-top: 1px solid var(--line); padding: 30px 0 46px;
+      color: var(--ink-faint); font-size: 0.84rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
     }
-    footer a { color: var(--muted); }
+    footer a { color: var(--ink-faint); }
   </style>
 </head>
 <body>
   <div class="wrap">
+
     <header>
-      <div class="logo"><span class="bluemli">bluemli</span> <span class="cloudworks">cloudworks</span></div>
+      <a class="brand" href="/">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="2.6" fill="#f59e0b"/>
+          <ellipse cx="12" cy="5.4" rx="2.4" ry="3.4" fill="#2b4acb"/>
+          <ellipse cx="12" cy="18.6" rx="2.4" ry="3.4" fill="#2b4acb"/>
+          <ellipse cx="5.4" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+          <ellipse cx="18.6" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+        </svg>
+        <span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span>
+      </a>
       <nav>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="#produkt">Produkt</a>
+        <a href="#dienstleistungen">Dienstleistungen</a>
+        <a href="#prinzipien">Prinzipien</a>
+        <a href="#kontakt">Kontakt</a>
       </nav>
     </header>
 
-    <section class="hero" style="border-top: none;">
-      <div class="kicker">AI-native · Independent · Switzerland</div>
-      <h1>Work, <span class="grad">re-imagined</span> with AI at the core.</h1>
+    <div class="hero">
+      <div class="kicker">AI-native Firma · Schweiz</div>
+      <h1>Wir bauen Software, bei der <em>KI das Fundament</em> ist — nicht das Feigenblatt.</h1>
       <p>
-        bluemli cloudworks is an AI-native one-person company. We design and build
-        intelligent workflows, automations and software — where AI is not a feature
-        bolted on afterwards, but the foundation everything is built on.
+        bluemli cloudworks ist eine unabhängige Einzelfirma. Wir entwickeln
+        <strong>horaria</strong>, die Planungsplattform für den öffentlichen Verkehr —
+        und helfen Unternehmen, ihre Arbeit mit KI-Workflows und Automatisierung
+        neu zu organisieren.
       </p>
-      <a class="cta" href="#contact">Start a conversation</a>
-    </section>
+      <div class="meta">
+        <span>Einzelfirma</span>
+        <span>Schweiz</span>
+        <span>Ohne Vendor-Lock-in</span>
+      </div>
+    </div>
 
-    <section id="services">
-      <h2>What we do</h2>
-      <div class="cards">
-        <div class="card">
-          <h3>AI Workflows &amp; Automation</h3>
-          <p>We map your recurring work and rebuild it as AI-assisted pipelines — documented, auditable, and under your control.</p>
+    <section id="produkt">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>Unser Produkt</h2>
+      </div>
+      <div class="product-card">
+        <div class="product-logo">
+          <img src="assets/horaria-logo.svg" alt="horaria — Logo" width="150" />
         </div>
-        <div class="card">
-          <h3>Custom Software</h3>
-          <p>Lean web apps, internal tools and integrations — built docs-as-code, without lock-in to proprietary platforms.</p>
-        </div>
-        <div class="card">
-          <h3>Advisory &amp; Enablement</h3>
-          <p>Pragmatic guidance on adopting AI in your company: tooling, data strategy, and hands-on training for your team.</p>
+        <div>
+          <span class="product-tag">In Entwicklung</span>
+          <h3>horaria — die Planungsplattform für den öffentlichen Verkehr</h3>
+          <p>
+            horaria deckt die Planungskette öffentlicher Verkehrsangebote ab:
+            vom Fahrplan über Fahrzeugumläufe bis zur Dienstplanung — im Browser,
+            in Echtzeit, im Team. Cloud-native, skaliert auf null, ohne Installation.
+          </p>
+          <ul class="product-modules">
+            <li class="live"><strong>horaria.plan</strong> — Fahrplanplanung mit GTFS-Import &amp; Export</li>
+            <li>horaria.vehicle — Umlaufplanung</li>
+            <li>horaria.crew — Dienstplanung</li>
+            <li>horaria.analysis — Kennzahlen &amp; Reports</li>
+          </ul>
+          <a class="btn btn-primary" href="https://horaria.ch">horaria.ch besuchen</a>
+          <a class="btn btn-ghost" href="https://horaria.ch/preise.html">Preise ansehen</a>
         </div>
       </div>
     </section>
 
-    <section id="about">
-      <h2>About</h2>
-      <p style="color: var(--muted); max-width: 640px;">
-        bluemli cloudworks is an independent company (Einzelfirma) based in Switzerland.
-        The name comes from the Swiss German word <em>Blüemli</em> — a small flower —
-        because we believe good technology grows like one: small, well-rooted, and
-        carefully tended. Everything we build follows one principle: own your data,
-        own your tools, stay independent.
-      </p>
+    <section id="dienstleistungen">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>Dienstleistungen</h2>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>KI-Workflows &amp; Automatisierung</h3>
+          <p>Wir analysieren wiederkehrende Arbeit und bauen sie als dokumentierte,
+          überprüfbare KI-gestützte Abläufe nach — unter Ihrer Kontrolle, nicht in einer Blackbox.</p>
+        </div>
+        <div class="card">
+          <h3>Software nach Mass</h3>
+          <p>Schlanke Web-Applikationen, interne Werkzeuge und Integrationen —
+          als Docs-as-Code gebaut, ohne Abhängigkeit von proprietären Plattformen.</p>
+        </div>
+        <div class="card">
+          <h3>Beratung &amp; Enablement</h3>
+          <p>Pragmatische Begleitung bei der KI-Einführung: Werkzeugwahl,
+          Datenstrategie und Hands-on-Training für Ihr Team.</p>
+        </div>
+      </div>
     </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <p style="color: var(--muted);">
-        Email: <a href="mailto:hello@bluemlicloudworks.ch" style="color: var(--accent);">hello@bluemlicloudworks.ch</a><br />
-        Web: <a href="https://bluemlicloudworks.ch" style="color: var(--accent);">bluemlicloudworks.ch</a>
+    <section id="prinzipien">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>Wie wir arbeiten</h2>
+      </div>
+      <ul class="principles">
+        <li>
+          <b>AI-native</b>
+          <p>KI ist nicht nachträglich angeflanscht, sondern von Anfang an Teil des
+          Designs — in unseren Produkten und in unserer eigenen Arbeitsweise.</p>
+        </li>
+        <li>
+          <b>Unabhängig</b>
+          <p>Keine proprietären Suiten, kein Lock-in. Unser gesamtes Firmenwissen
+          liegt als Markdown unter Git — portierbar, versioniert, in 30 Jahren noch lesbar.</p>
+        </li>
+        <li>
+          <b>Schweizer Wurzeln</b>
+          <p>Einzelfirma mit Sitz in der Schweiz. Datenschutz und Datensouveränität
+          sind für uns kein Marketingwort, sondern Architekturentscheid.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="about" id="ueber">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>Über bluemli cloudworks</h2>
+      </div>
+      <p>
+        bluemli cloudworks ist eine Ein-Personen-Firma — bewusst klein, bewusst
+        unabhängig. Der Name kommt vom schweizerdeutschen Wort <em>Blüemli</em>,
+        dem kleinen Blümchen: Gute Technologie wächst wie eine Blume — klein
+        angefangen, gut verwurzelt, sorgfältig gepflegt.
+      </p>
+      <p>
+        Hinter der Firma steht langjährige Erfahrung in Softwareentwicklung,
+        Datenplattformen und öffentlichem Verkehr — dieselbe Erfahrung, die in
+        horaria fliesst.
+      </p>
+      <div class="flower-note">
+        <strong>Ein Prinzip:</strong> Own your data, own your tools.
+        Alles, was wir für uns selbst bauen, gilt auch für unsere Kunden.
+      </div>
+    </section>
+
+    <section class="contact" id="kontakt">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>Kontakt</h2>
+      </div>
+      <p style="color: var(--ink-soft);">
+        E-Mail: <a href="mailto:hello@bluemlicloudworks.ch">hello@bluemlicloudworks.ch</a><br />
+        Produkt: <a href="https://horaria.ch">horaria.ch</a>
       </p>
     </section>
 
     <footer>
-      <!-- Swiss commercial websites require an imprint (Impressum). Replace with your details before going live. -->
-      <p>© 2026 bluemli cloudworks · Switzerland · <a href="#contact">Imprint / Impressum</a></p>
+      <!-- Schweizerische Impressumspflicht: Angaben vor Livegang ergänzen -->
+      <span>© 2026 bluemli cloudworks · Schweiz</span>
+      <span><a href="#kontakt">Impressum</a> · <a href="https://horaria.ch">horaria.ch</a></span>
     </footer>
+
   </div>
 </body>
 </html>
