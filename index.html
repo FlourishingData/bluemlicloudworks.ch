@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>bluemli cloudworks — AI-native Firma. Macher von horaria.</title>
   <meta name="description" content="bluemli cloudworks ist eine AI-native Einzelfirma in der Schweiz. Wir bauen horaria, die Planungsplattform für den öffentlichen Verkehr, und beraten Unternehmen bei KI-Workflows, Automatisierung und Software." />
+  <link rel="alternate" hreflang="de" href="https://bluemlicloudworks.ch/" />
+  <link rel="alternate" hreflang="en" href="https://bluemlicloudworks.ch/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://bluemlicloudworks.ch/" />
   <style>
     :root {
       --paper: #faf7f1;
@@ -38,12 +41,56 @@
     .brand-name { font-size: 1.15rem; letter-spacing: 0.2px; }
     .brand-name b { font-weight: 700; }
     .brand-name span { font-weight: 400; color: var(--ink-soft); }
-    nav a {
+    .header-right { display: flex; align-items: center; gap: 26px; }
+    .nav-desktop a {
       color: var(--ink-soft); text-decoration: none; margin-left: 26px;
       font-size: 0.92rem;
     }
-    nav a:hover { color: var(--blue); }
-    @media (max-width: 640px) { nav a { margin-left: 14px; font-size: 0.85rem; } }
+    .nav-desktop a:hover { color: var(--blue); }
+
+    /* ---------- Sprachumschalter ---------- */
+    .lang { font-size: 0.88rem; color: var(--ink-faint); white-space: nowrap; }
+    .lang a { color: var(--ink-faint); text-decoration: none; }
+    .lang a:hover { color: var(--blue); }
+    .lang b { color: var(--ink); font-weight: 600; }
+    .lang .sep { margin: 0 6px; color: var(--line); }
+
+    /* ---------- Hamburger (Mobile) ---------- */
+    .menu { display: none; position: relative; }
+    .menu summary {
+      list-style: none; cursor: pointer; padding: 6px;
+      color: var(--ink); border-radius: 8px;
+    }
+    .menu summary::-webkit-details-marker { display: none; }
+    .menu summary:hover { background: var(--paper-soft); }
+    .menu[open] summary { background: var(--paper-soft); }
+    .menu-panel {
+      position: absolute; right: 0; top: calc(100% + 10px);
+      min-width: 220px; background: #fff;
+      border: 1px solid var(--line); border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(28, 26, 23, 0.12);
+      padding: 10px; z-index: 50;
+    }
+    .menu-panel a {
+      display: block; padding: 11px 14px; border-radius: 8px;
+      color: var(--ink); text-decoration: none; font-size: 0.98rem;
+    }
+    .menu-panel a:hover { background: var(--paper-soft); }
+    .menu-panel .menu-lang {
+      margin-top: 8px; padding: 11px 14px 6px;
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem; color: var(--ink-faint);
+    }
+    .menu-panel .menu-lang a {
+      display: inline; padding: 2px 4px; font-size: 0.88rem; color: var(--ink-faint);
+    }
+    .menu-panel .menu-lang b { color: var(--ink); }
+
+    @media (max-width: 720px) {
+      .nav-desktop { display: none; }
+      .header-right .lang { display: none; }
+      .menu { display: block; }
+    }
 
     /* ---------- Hero ---------- */
     .hero { padding: 96px 0 80px; }
@@ -168,12 +215,29 @@
         </svg>
         <span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span>
       </a>
-      <nav>
-        <a href="#produkt">Produkt</a>
-        <a href="#dienstleistungen">Dienstleistungen</a>
-        <a href="#prinzipien">Prinzipien</a>
-        <a href="#kontakt">Kontakt</a>
-      </nav>
+      <div class="header-right">
+        <nav class="nav-desktop">
+          <a href="#produkt">Produkt</a>
+          <a href="#dienstleistungen">Dienstleistungen</a>
+          <a href="#prinzipien">Prinzipien</a>
+          <a href="#kontakt">Kontakt</a>
+        </nav>
+        <div class="lang"><b>DE</b><span class="sep">·</span><a href="/en/" hreflang="en">EN</a></div>
+        <details class="menu">
+          <summary aria-label="Menü öffnen">
+            <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M1.5 3.5h13M1.5 8h13M1.5 12.5h13"/>
+            </svg>
+          </summary>
+          <div class="menu-panel">
+            <a href="#produkt">Produkt</a>
+            <a href="#dienstleistungen">Dienstleistungen</a>
+            <a href="#prinzipien">Prinzipien</a>
+            <a href="#kontakt">Kontakt</a>
+            <div class="menu-lang">Sprache: <b>DE</b> · <a href="/en/" hreflang="en">EN</a></div>
+          </div>
+        </details>
+      </div>
     </header>
 
     <div class="hero">
@@ -309,5 +373,20 @@
     </footer>
 
   </div>
+  <script>
+    // Hamburger-Menü: nach Klick auf einen Link schliessen
+    document.querySelectorAll('.menu-panel a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        a.closest('details').removeAttribute('open');
+      });
+    });
+    // Menü schliessen, wenn ausserhalb geklickt wird
+    document.addEventListener('click', function (e) {
+      var menu = document.querySelector('.menu');
+      if (menu && menu.open && !menu.contains(e.target)) {
+        menu.removeAttribute('open');
+      }
+    });
+  </script>
 </body>
 </html>
