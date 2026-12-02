@@ -1,0 +1,9 @@
+{
+  "name": "bluemlicloudworks-ch",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static website bluemlicloudworks.ch — local preview server",
+  "scripts": {
+    "dev": "node server.mjs"
+  }
+}

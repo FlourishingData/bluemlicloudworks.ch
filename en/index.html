@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>bluemli cloudworks — AI-native company. Makers of horaria.</title>
-  <meta name="description" content="bluemli cloudworks is an AI-native one-person company in Switzerland. We build horaria, the planning platform for public transport, and help companies adopt AI workflows, automation and software." />
+  <meta name="description" content="bluemli cloudworks is an AI-native one-person company in Switzerland. We build horaria, the planning platform for public transport, and help companies with AI-native business processes and data architecture." />
   <link rel="alternate" hreflang="de" href="https://bluemlicloudworks.ch/" />
   <link rel="alternate" hreflang="en" href="https://bluemlicloudworks.ch/en/" />
   <link rel="alternate" hreflang="x-default" href="https://bluemlicloudworks.ch/" />
@@ -116,12 +116,7 @@
 
     /* ---------- Sections ---------- */
     section { padding: 64px 0; border-top: 1px solid var(--line); }
-    .sec-head {
-      display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px;
-    }
-    .sec-num {
-      font-size: 0.85rem; color: var(--amber); font-weight: 700; letter-spacing: 1px;
-    }
+    .sec-head { margin-bottom: 36px; }
     .sec-head h2 { font-size: 1.55rem; letter-spacing: -0.01em; }
 
     /* ---------- Product ---------- */
@@ -171,17 +166,6 @@
     .card h3::before { content: "→ "; color: var(--amber); }
     .card p { color: var(--ink-soft); font-size: 0.94rem; }
 
-    /* ---------- Principles ---------- */
-    .principles { list-style: none; }
-    .principles li {
-      display: grid; grid-template-columns: 220px 1fr; gap: 24px;
-      padding: 22px 0; border-bottom: 1px solid var(--line);
-    }
-    .principles li:last-child { border-bottom: none; }
-    .principles b { font-size: 1rem; }
-    .principles p { color: var(--ink-soft); font-size: 0.95rem; }
-    @media (max-width: 640px) { .principles li { grid-template-columns: 1fr; gap: 6px; } }
-
     /* ---------- About ---------- */
     .about p { color: var(--ink-soft); max-width: 62ch; margin-bottom: 14px; }
     .about .flower-note {
@@ -193,12 +177,31 @@
     /* ---------- Contact / Footer ---------- */
     .contact a { color: var(--blue); text-decoration: none; }
     .contact a:hover { text-decoration: underline; }
-    footer {
-      border-top: 1px solid var(--line); padding: 30px 0 46px;
-      color: var(--ink-faint); font-size: 0.84rem;
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    footer { border-top: 1px solid var(--line); padding: 56px 0 42px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr;
+      gap: 36px; margin-bottom: 44px;
     }
-    footer a { color: var(--ink-faint); }
+    @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
+    @media (max-width: 460px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand p { color: var(--ink-faint); font-size: 0.9rem; margin-top: 16px; max-width: 30ch; }
+    .footer-col h4 {
+      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 1.6px;
+      color: var(--ink-faint); font-weight: 700; margin-bottom: 16px;
+    }
+    .footer-col a, .footer-col span {
+      display: block; color: var(--ink-soft); text-decoration: none;
+      font-size: 0.92rem; margin-bottom: 9px;
+    }
+    .footer-col a:hover { color: var(--blue); }
+    .footer-legal {
+      border-top: 1px solid var(--line); padding-top: 26px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      color: var(--ink-faint); font-size: 0.84rem;
+    }
+    .footer-legal a { color: var(--ink-faint); text-decoration: none; }
+    .footer-legal a:hover { color: var(--blue); }
+    .footer-legal b { font-weight: 600; }
   </style>
 </head>
 <body>
@@ -219,7 +222,7 @@
         <nav class="nav-desktop">
           <a href="#produkt">Product</a>
           <a href="#dienstleistungen">Services</a>
-          <a href="#prinzipien">Principles</a>
+          <a href="#ueber">About</a>
           <a href="#kontakt">Contact</a>
         </nav>
         <div class="lang"><a href="/" hreflang="de">DE</a><span class="sep">·</span><b>EN</b></div>
@@ -232,7 +235,7 @@
           <div class="menu-panel">
             <a href="#produkt">Product</a>
             <a href="#dienstleistungen">Services</a>
-            <a href="#prinzipien">Principles</a>
+            <a href="#ueber">About</a>
             <a href="#kontakt">Contact</a>
             <div class="menu-lang">Language: <a href="/" hreflang="de">DE</a> · <b>EN</b></div>
           </div>
@@ -246,7 +249,7 @@
       <p>
         bluemli cloudworks is an independent one-person company. We develop
         <strong>horaria</strong>, the planning platform for public transport —
-        and we help companies reorganize their work with AI workflows and automation.
+        and we help companies reorganize their work with AI-native business processes.
       </p>
       <div class="meta">
         <span>Sole proprietorship</span>
@@ -257,7 +260,6 @@
 
     <section id="produkt">
       <div class="sec-head">
-        <span class="sec-num">01</span>
         <h2>Our product</h2>
       </div>
       <div class="product-card">
@@ -286,19 +288,19 @@
 
     <section id="dienstleistungen">
       <div class="sec-head">
-        <span class="sec-num">02</span>
         <h2>Services</h2>
       </div>
       <div class="cards">
         <div class="card">
-          <h3>AI workflows &amp; automation</h3>
-          <p>We analyze recurring work and rebuild it as documented, auditable
-          AI-powered pipelines — under your control, not in a black box.</p>
+          <h3>AI-native business processes</h3>
+          <p>We design your processes from the ground up so that AI agents and bots
+          can execute them efficiently: clearly structured steps, machine-readable
+          documentation, clean handoffs between humans and machines.</p>
         </div>
         <div class="card">
-          <h3>Custom software</h3>
-          <p>Lean web applications, internal tools and integrations —
-          built as docs-as-code, without dependence on proprietary platforms.</p>
+          <h3>Data architecture</h3>
+          <p>Many years of experience as a data architect: data models, platforms
+          and pipelines that reliably feed AI — instead of patching data chaos after the fact.</p>
         </div>
         <div class="card">
           <h3>Advisory &amp; enablement</h3>
@@ -308,33 +310,8 @@
       </div>
     </section>
 
-    <section id="prinzipien">
-      <div class="sec-head">
-        <span class="sec-num">03</span>
-        <h2>How we work</h2>
-      </div>
-      <ul class="principles">
-        <li>
-          <b>AI-native</b>
-          <p>AI is not bolted on afterwards — it is part of the design from day one,
-          in our products and in our own way of working.</p>
-        </li>
-        <li>
-          <b>Independent</b>
-          <p>No proprietary suites, no lock-in. Our entire company knowledge lives
-          as Markdown under Git — portable, versioned, still readable in 30 years.</p>
-        </li>
-        <li>
-          <b>Swiss roots</b>
-          <p>A sole proprietorship based in Switzerland. Privacy and data sovereignty
-          are not marketing words for us, but architecture decisions.</p>
-        </li>
-      </ul>
-    </section>
-
     <section class="about" id="ueber">
       <div class="sec-head">
-        <span class="sec-num">04</span>
         <h2>About bluemli cloudworks</h2>
       </div>
       <p>
@@ -356,7 +333,6 @@
 
     <section class="contact" id="kontakt">
       <div class="sec-head">
-        <span class="sec-num">05</span>
         <h2>Contact</h2>
       </div>
       <p style="color: var(--ink-soft);">
@@ -367,8 +343,41 @@
 
     <footer>
       <!-- Swiss law requires an imprint for commercial websites: add details before going live -->
-      <span>© 2026 bluemli cloudworks · Switzerland</span>
-      <span><a href="#kontakt">Imprint</a> · <a href="https://horaria.ch/en/">horaria.ch</a></span>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/en/">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="2.6" fill="#f59e0b"/>
+              <ellipse cx="12" cy="5.4" rx="2.4" ry="3.4" fill="#2b4acb"/>
+              <ellipse cx="12" cy="18.6" rx="2.4" ry="3.4" fill="#2b4acb"/>
+              <ellipse cx="5.4" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+              <ellipse cx="18.6" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+            </svg>
+            <span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span>
+          </a>
+          <p>AI-native one-person company in Switzerland. Makers of horaria.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="https://horaria.ch/en/">horaria.ch</a>
+          <a href="https://horaria.ch/en/preise.html">Pricing</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#dienstleistungen">Services</a>
+          <a href="#ueber">About</a>
+          <a href="#kontakt">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:hello@bluemlicloudworks.ch">hello@bluemlicloudworks.ch</a>
+          <span>Switzerland</span>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span>© 2026 bluemli cloudworks · All rights reserved</span>
+        <span><a href="#kontakt">Imprint</a> · Language: <a href="/" hreflang="de">DE</a> · <b>EN</b></span>
+      </div>
     </footer>
 
   </div>
