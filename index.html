@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bluemli cloudworks — AI-native solutions, crafted in Switzerland</title>
+  <meta name="description" content="bluemli cloudworks is an AI-native one-person company in Switzerland. We design and build intelligent workflows, automations and software." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --fg: #e8ecf6;
+      --muted: #93a0bd;
+      --accent: #7aa2ff;
+      --accent-2: #b48cff;
+      --card: #121a30;
+      --line: #22304f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(1200px 600px at 70% -10%, #1a2447 0%, var(--bg) 55%) fixed, var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 28px 0;
+    }
+    .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.5px; }
+    .logo .bluemli { color: var(--accent); }
+    .logo .cloudworks { color: var(--fg); font-weight: 400; }
+    nav a {
+      color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--fg); }
+    .hero { padding: 96px 0 72px; }
+    .hero .kicker {
+      color: var(--accent); font-size: 0.85rem; text-transform: uppercase;
+      letter-spacing: 2px; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin-bottom: 20px; }
+    .hero h1 .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 620px; }
+    .cta {
+      display: inline-block; margin-top: 32px; padding: 12px 28px;
+      border-radius: 8px; background: var(--accent); color: #0b1020;
+      font-weight: 600; text-decoration: none;
+    }
+    .cta:hover { filter: brightness(1.1); }
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 1.5rem; margin-bottom: 24px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 12px; padding: 24px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--accent); }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    footer {
+      border-top: 1px solid var(--line); padding: 32px 0 48px;
+      color: var(--muted); font-size: 0.85rem;
+    }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo"><span class="bluemli">bluemli</span> <span class="cloudworks">cloudworks</span></div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" style="border-top: none;">
+      <div class="kicker">AI-native · Independent · Switzerland</div>
+      <h1>Work, <span class="grad">re-imagined</span> with AI at the core.</h1>
+      <p>
+        bluemli cloudworks is an AI-native one-person company. We design and build
+        intelligent workflows, automations and software — where AI is not a feature
+        bolted on afterwards, but the foundation everything is built on.
+      </p>
+      <a class="cta" href="#contact">Start a conversation</a>
+    </section>
+
+    <section id="services">
+      <h2>What we do</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>AI Workflows &amp; Automation</h3>
+          <p>We map your recurring work and rebuild it as AI-assisted pipelines — documented, auditable, and under your control.</p>
+        </div>
+        <div class="card">
+          <h3>Custom Software</h3>
+          <p>Lean web apps, internal tools and integrations — built docs-as-code, without lock-in to proprietary platforms.</p>
+        </div>
+        <div class="card">
+          <h3>Advisory &amp; Enablement</h3>
+          <p>Pragmatic guidance on adopting AI in your company: tooling, data strategy, and hands-on training for your team.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p style="color: var(--muted); max-width: 640px;">
+        bluemli cloudworks is an independent company (Einzelfirma) based in Switzerland.
+        The name comes from the Swiss German word <em>Blüemli</em> — a small flower —
+        because we believe good technology grows like one: small, well-rooted, and
+        carefully tended. Everything we build follows one principle: own your data,
+        own your tools, stay independent.
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p style="color: var(--muted);">
+        Email: <a href="mailto:hello@bluemlicloudworks.ch" style="color: var(--accent);">hello@bluemlicloudworks.ch</a><br />
+        Web: <a href="https://bluemlicloudworks.ch" style="color: var(--accent);">bluemlicloudworks.ch</a>
+      </p>
+    </section>
+
+    <footer>
+      <!-- Swiss commercial websites require an imprint (Impressum). Replace with your details before going live. -->
+      <p>© 2026 bluemli cloudworks · Switzerland · <a href="#contact">Imprint / Impressum</a></p>
+    </footer>
+  </div>
+</body>
+</html>
