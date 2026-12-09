@@ -44,17 +44,17 @@
     color: rgba(250,247,241,0.55); white-space: nowrap;
   }
 
-  /* logo reveal: wordmark + labels */
+  /* logo reveal: wordmark beside the flower + labels below (centered lockup) */
   #brand {
-    position: absolute; left: 50%; top: calc(50% + var(--fr) + 22px);
-    transform: translateX(-50%);
-    font-size: clamp(24px, 4.6vmin, 40px); letter-spacing: 0.2px;
-    white-space: nowrap; text-shadow: 0 2px 14px rgba(0,0,0,0.4);
+    position: absolute; left: 50%; top: 50%;
+    transform: translateY(-50%);
+    font-size: clamp(22px, 4.2vmin, 36px); letter-spacing: 0.2px;
+    white-space: nowrap; text-align: left; text-shadow: 0 2px 14px rgba(0,0,0,0.4);
   }
   #brand b { font-weight: 700; color: #fff; }
   #brand span { font-weight: 400; color: rgba(250,247,241,0.72); }
   #labels {
-    position: absolute; left: 50%; top: calc(50% + var(--fr) + 92px);
+    position: absolute; left: 50%; top: 60%;
     transform: translateX(-50%);
     display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
     pointer-events: auto; max-width: 92vw;
@@ -101,7 +101,7 @@
 </style>
 </head>
 <body>
-<div id="draft">Draft &middot; site under construction</div>
+<div id="draft">site under construction</div>
 
 <div class="overlay">
   <div id="pct">0%</div>
@@ -137,6 +137,6 @@
   // Preload list for the EN entry page (resolved relative to /en/)
   window.__PRELOAD_URLS__ = ['home.html', 'impressum.html', '../home.html', '../impressum.html', '../assets/horaria-logo.svg'];
 </script>
-<script type="module" src="../assets/index-BM0upA7g.js"></script>
+<script type="module" src="../assets/index-C_pHay9o.js"></script>
 </body>
 </html>
