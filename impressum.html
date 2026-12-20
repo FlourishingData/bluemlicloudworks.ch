@@ -37,6 +37,13 @@
     header {
       display: flex; align-items: center; justify-content: space-between;
       padding: 26px 0; border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 50;
+      background: var(--paper);
+      transition: transform 0.32s ease;
+    }
+    header.head-hidden { transform: translateY(-110%); }
+    @media (prefers-reduced-motion: reduce) {
+      header { transition: none; }
     }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
     .brand-name { font-size: 1.15rem; letter-spacing: 0.2px; }
@@ -209,5 +216,27 @@
     </footer>
 
   </div>
+  <script>
+    // Header: beim Runterscrollen ausblenden, beim Hochscrollen wieder einblenden
+    (function () {
+      var header = document.querySelector('header');
+      if (!header) return;
+      var lastY = window.scrollY;
+      var ticking = false;
+      function update() {
+        var y = window.scrollY;
+        if (y > lastY && y > 140) {
+          header.classList.add('head-hidden');
+        } else {
+          header.classList.remove('head-hidden');
+        }
+        lastY = y;
+        ticking = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { requestAnimationFrame(update); ticking = true; }
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>
