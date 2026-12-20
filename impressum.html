@@ -33,10 +33,11 @@
     }
     .wrap { max-width: 960px; margin: 0 auto; padding: 0 28px; }
 
-    /* ---------- Header ---------- */
+    /* ---------- Header (volle Breite) ---------- */
     header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 26px 0; border-bottom: 1px solid var(--line);
+      gap: 28px;
+      padding: 20px 32px; border-bottom: 1px solid var(--line);
       position: sticky; top: 0; z-index: 50;
       background: var(--paper);
       transition: transform 0.32s ease;
@@ -45,12 +46,15 @@
     @media (prefers-reduced-motion: reduce) {
       header { transition: none; }
     }
+    @media (max-width: 720px) {
+      header { padding: 14px 20px; }
+    }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
-    .brand-name { font-size: 1.15rem; letter-spacing: 0.2px; }
+    .brand-name { font-size: 1.15rem; letter-spacing: 0.2px; white-space: nowrap; }
     .brand-name b { font-weight: 700; }
     .brand-name span { font-weight: 400; color: var(--ink-soft); }
     .header-right { display: flex; align-items: center; gap: 26px; }
-    .back-link { color: var(--ink-soft); text-decoration: none; font-size: 0.92rem; }
+    .back-link { color: var(--ink-soft); text-decoration: none; font-size: 0.92rem; white-space: nowrap; }
     .back-link:hover { color: var(--blue); }
 
     /* ---------- Sprachumschalter ---------- */
@@ -105,23 +109,23 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <header>
+    <a class="brand" href="/">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="2.6" fill="#f59e0b"/>
+        <ellipse cx="12" cy="5.4" rx="2.4" ry="3.4" fill="#2b4acb"/>
+        <ellipse cx="12" cy="18.6" rx="2.4" ry="3.4" fill="#2b4acb"/>
+        <ellipse cx="5.4" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+        <ellipse cx="18.6" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+      </svg>
+      <span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span>
+    </a>
+    <div class="header-right">
+      <a class="back-link" href="/">← Zurück zur Startseite</a>
+    </div>
+  </header>
 
-    <header>
-      <a class="brand" href="/">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="2.6" fill="#f59e0b"/>
-          <ellipse cx="12" cy="5.4" rx="2.4" ry="3.4" fill="#2b4acb"/>
-          <ellipse cx="12" cy="18.6" rx="2.4" ry="3.4" fill="#2b4acb"/>
-          <ellipse cx="5.4" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
-          <ellipse cx="18.6" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
-        </svg>
-        <span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span>
-      </a>
-      <div class="header-right">
-        <a class="back-link" href="/">← Zurück zur Startseite</a>
-      </div>
-    </header>
+  <div class="wrap">
 
     <main class="legal">
       <h1>Impressum</h1>
