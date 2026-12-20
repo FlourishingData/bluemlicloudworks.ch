@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Über — bluemli cloudworks</title>
+  <meta name="description" content="Raphael Blümli — Gründer von bluemli cloudworks. Solution Architect mit Erfahrung in Daten- und Integrationsarchitektur, KI-nativen Prozessen und öffentlichem Verkehr." />
+  <meta name="theme-color" content="#faf7f1" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="alternate" hreflang="de" href="https://bluemlicloudworks.ch/ueber.html" />
+  <link rel="alternate" hreflang="x-default" href="https://bluemlicloudworks.ch/ueber.html" />
+  <style>
+    :root {
+      --paper: #faf7f1;
+      --paper-soft: #f3efe6;
+      --ink: #1c1a17;
+      --ink-soft: #57524a;
+      --ink-faint: #8b857a;
+      --line: #e2dccf;
+      --blue: #2b4acb;
+      --blue-deep: #1e3591;
+      --amber: #f59e0b;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 28px; }
+
+    /* ---------- Header (volle Breite) ---------- */
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 28px;
+      padding: 20px 32px; border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 50;
+      background: var(--paper);
+      transition: transform 0.32s ease;
+    }
+    header.head-hidden { transform: translateY(-110%); }
+    @media (prefers-reduced-motion: reduce) {
+      header { transition: none; }
+    }
+    @media (max-width: 720px) {
+      header { padding: 14px 16px; gap: 16px; }
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-size: 1.15rem; letter-spacing: 0.2px; white-space: nowrap; }
+    header .brand { gap: 11px; }
+    header .brand-name { font-size: 1.32rem; }
+    .brand-name b { font-weight: 700; }
+    .brand-name span { font-weight: 400; color: var(--ink-soft); }
+    .header-right { display: flex; align-items: center; gap: 26px; }
+    .back-link { color: var(--ink-soft); text-decoration: none; font-size: 0.92rem; white-space: nowrap; }
+    .back-link:hover { color: var(--blue); }
+    @media (max-width: 720px) {
+      .back-link { font-size: 0; }
+      .back-link::before { content: "←"; font-size: 1.3rem; }
+    }
+
+    /* ---------- Sprachwahl ---------- */
+    .lang-menu { position: relative; }
+    .lang-menu summary {
+      list-style: none; cursor: pointer;
+      display: flex; align-items: center; gap: 7px;
+      color: var(--ink-soft); font-size: 0.92rem;
+      padding: 8px 6px; border-radius: 8px; white-space: nowrap;
+    }
+    .lang-menu summary::-webkit-details-marker { display: none; }
+    .lang-menu summary:hover { color: var(--blue); }
+    .lang-menu[open] summary { color: var(--blue); }
+    .lang-menu .chevron { transition: transform 0.2s ease; }
+    .lang-menu[open] .chevron { transform: rotate(180deg); }
+    .lang-panel {
+      position: absolute; right: 0; top: calc(100% + 10px);
+      min-width: 210px; background: #fff;
+      border: 1px solid var(--line); border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(28, 26, 23, 0.12);
+      padding: 8px; z-index: 60;
+    }
+    .lang-panel span {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 14px; border-radius: 8px; font-size: 0.98rem;
+    }
+    .lang-current { color: var(--ink); font-weight: 600; background: var(--paper-soft); }
+    .lang-soon { color: var(--ink-faint); }
+    .lang-soon small { font-size: 0.78rem; }
+
+    /* ---------- Über-Seite ---------- */
+    .about-page { padding: 72px 0 88px; }
+    .about-intro {
+      display: grid; grid-template-columns: 240px 1fr; gap: 44px;
+      align-items: start; margin-bottom: 64px;
+    }
+    @media (max-width: 720px) {
+      .about-intro { grid-template-columns: 1fr; gap: 28px; }
+    }
+    .photo-placeholder {
+      width: 240px; height: 300px; border-radius: var(--radius);
+      border: 2px dashed var(--line); background: var(--paper-soft);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; color: var(--ink-faint); font-size: 0.88rem;
+    }
+    .about-intro h1 { font-size: 2.2rem; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .about-role { color: var(--blue); font-weight: 600; margin-bottom: 18px; }
+    .about-intro p { color: var(--ink-soft); max-width: 56ch; margin-bottom: 12px; }
+    .about-facts {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;
+    }
+    .about-facts span {
+      font-size: 0.84rem; color: var(--ink-soft);
+      border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px;
+    }
+
+    .about-page h2 {
+      font-size: 1.35rem; letter-spacing: -0.01em;
+      margin: 48px 0 20px; padding-top: 34px; border-top: 1px solid var(--line);
+    }
+    .about-page h2:first-of-type { margin-top: 0; }
+
+    .station { margin-bottom: 26px; }
+    .station-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      flex-wrap: wrap; gap: 4px 16px; margin-bottom: 4px;
+    }
+    .station-head h3 { font-size: 1.02rem; }
+    .station-head span { color: var(--ink-faint); font-size: 0.86rem; white-space: nowrap; }
+    .station p { color: var(--ink-soft); font-size: 0.95rem; max-width: 64ch; }
+
+    .certs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .certs span {
+      font-size: 0.86rem; color: var(--ink-soft);
+      background: #fff; border: 1px solid var(--line);
+      border-radius: 8px; padding: 7px 14px;
+    }
+
+    .principle {
+      border-left: 3px solid var(--amber);
+      background: #fdf6e8; padding: 16px 22px; border-radius: 0 10px 10px 0;
+      color: var(--ink-soft); max-width: 64ch;
+    }
+    .principle b { color: var(--ink); }
+
+    .cta-box {
+      margin-top: 56px; text-align: center;
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 44px 32px;
+    }
+    .cta-box h2 { border: none; padding: 0; margin: 0 0 10px; }
+    .cta-box p { color: var(--ink-soft); margin-bottom: 24px; }
+    .btn {
+      display: inline-block; border-radius: 10px; padding: 12px 26px;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-deep); }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--line); padding: 56px 0 42px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr;
+      gap: 36px; margin-bottom: 44px;
+    }
+    @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
+    @media (max-width: 460px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand p { color: var(--ink-faint); font-size: 0.9rem; margin-top: 16px; max-width: 30ch; }
+    .footer-col h4 {
+      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 1.6px;
+      color: var(--ink-faint); font-weight: 700; margin-bottom: 16px;
+    }
+    .footer-col a, .footer-col span {
+      display: block; color: var(--ink-soft); text-decoration: none;
+      font-size: 0.92rem; margin-bottom: 9px;
+    }
+    .footer-col a:hover { color: var(--blue); }
+    .footer-legal {
+      border-top: 1px solid var(--line); padding-top: 26px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      color: var(--ink-faint); font-size: 0.84rem;
+    }
+    .footer-legal a { color: var(--ink-faint); text-decoration: none; }
+    .footer-legal a:hover { color: var(--blue); }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="2.6" fill="#f59e0b"/>
+        <ellipse cx="12" cy="5.4" rx="2.4" ry="3.4" fill="#2b4acb"/>
+        <ellipse cx="12" cy="18.6" rx="2.4" ry="3.4" fill="#2b4acb"/>
+        <ellipse cx="5.4" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+        <ellipse cx="18.6" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+      </svg>
+      <span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span>
+    </a>
+    <div class="header-right">
+      <a class="back-link" href="/">← Zurück zur Startseite</a>
+      <details class="lang-menu">
+        <summary aria-label="Sprache wählen" aria-haspopup="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18M12 3c2.5 2.6 4 5.7 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.7-4-9s1.5-6.4 4-9z"/>
+          </svg>
+          <span>DE</span>
+          <svg class="chevron" width="10" height="10" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M1 1l4 4 4-4"/>
+          </svg>
+        </summary>
+        <div class="lang-panel">
+          <span class="lang-current">Deutsch <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8"/></svg></span>
+          <span class="lang-soon">English <small>bald verfügbar</small></span>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <main class="about-page">
+
+      <div class="about-intro">
+        <!-- Foto: Datei als assets/raphael.jpg ablegen und diesen Platzhalter
+             durch <img src="assets/raphael.jpg" alt="Raphael Blümli" width="240"
+             style="border-radius: 14px;"> ersetzen -->
+        <div class="photo-placeholder">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.6" fill="#f59e0b"/>
+            <ellipse cx="12" cy="5.4" rx="2.4" ry="3.4" fill="#2b4acb" opacity="0.5"/>
+            <ellipse cx="12" cy="18.6" rx="2.4" ry="3.4" fill="#2b4acb" opacity="0.5"/>
+            <ellipse cx="5.4" cy="12" rx="3.4" ry="2.4" fill="#2b4acb" opacity="0.5"/>
+            <ellipse cx="18.6" cy="12" rx="3.4" ry="2.4" fill="#2b4acb" opacity="0.5"/>
+          </svg>
+          Foto folgt
+        </div>
+        <div>
+          <h1>Raphael Blümli</h1>
+          <div class="about-role">Gründer · Daten- &amp; Integrationsarchitekt</div>
+          <p>
+            Ich helfe Unternehmen, ihre Prozesse und Daten so aufzubauen, dass KI
+            damit wirklich arbeiten kann. Dazu bringe ich über sechs Jahre Erfahrung
+            in Datenarchitektur, Integration und Analytik mit — von der konzeptionellen
+            Datenmodellierung bis zu unternehmensweiten Architektur-Standards.
+          </p>
+          <p>
+            bluemli cloudworks ist bewusst eine Einzelfirma: Sie arbeiten direkt mit
+            der Person, die die Arbeit auch macht.
+          </p>
+          <div class="about-facts">
+            <span>Solution Architect</span>
+            <span>Master Physik, Uni Bern</span>
+            <span>Schweiz</span>
+          </div>
+        </div>
+      </div>
+
+      <h2>Werdegang</h2>
+
+      <div class="station">
+        <div class="station-head">
+          <h3>Solution Architect — Data &amp; Integration · Schweizerische Post</h3>
+          <span>seit 2025</span>
+        </div>
+        <p>
+          Unternehmensweite Datenmodelle (Business Object Model) und
+          Integrationsarchitekturen mit REST-APIs und Kafka; Mitgestaltung
+          gruppenweiter Datenarchitektur-Standards; Beratung von Projektteams
+          bei Architekturentscheiden.
+        </p>
+      </div>
+
+      <div class="station">
+        <div class="station-head">
+          <h3>Data Analyst / Business Data Analyst · PostAuto</h3>
+          <span>2019 – 2025</span>
+        </div>
+        <p>
+          Schweizweite Fachführung der Betriebsdaten; Entwicklung standardisierter
+          Datenprodukte und Executive-Dashboards; Teilprojektleitung «Daten» bei
+          der Automatisierung der Angebotskalkulation. Aus dieser Praxis im
+          öffentlichen Verkehr entsteht heute horaria.
+        </p>
+      </div>
+
+      <div class="station">
+        <div class="station-head">
+          <h3>Teamleiter Customer Service / System Engineer · B+S AG</h3>
+          <span>2017 – 2019</span>
+        </div>
+        <p>
+          Interimsführung eines 15-köpfigen Teams, Schulungskonzepte und
+          2nd-Level-Engineering — der handwerkliche Unterbau vor dem Wechsel
+          in die Datenwelt.
+        </p>
+      </div>
+
+      <h2>Ausbildung &amp; Zertifikate</h2>
+
+      <div class="station">
+        <div class="station-head">
+          <h3>Master in Physics · Universität Bern</h3>
+          <span>summa cum laude</span>
+        </div>
+        <p>
+          Physikstudium mit Vertiefung in Astronomie — analytisches Denken und
+          die Freude an komplexen Systemen kommen von dort.
+        </p>
+      </div>
+
+      <div class="certs">
+        <span>TOGAF Practitioner</span>
+        <span>iSAQB Foundation + SWARC4AI</span>
+        <span>Confluent Developer for Apache Kafka</span>
+        <span>Kubernetes (KCNA)</span>
+        <span>AWS Cloud Practitioner</span>
+        <span>CompTIA Network+ / Security+</span>
+      </div>
+
+      <h2>Wie ich arbeite</h2>
+
+      <div class="principle">
+        <b>Ein Prinzip:</b> Own your data, own your tools. Alles, was ich für mich
+        selbst baue, gilt auch für meine Kunden: keine Abhängigkeit von einem
+        Anbieter, keine Blackbox — Daten und Werkzeuge bleiben in Ihrer Hand.
+      </div>
+
+      <div class="cta-box">
+        <h2>Interesse an einer Zusammenarbeit?</h2>
+        <p>Erzählen Sie mir von Ihrem Vorhaben — ich melde mich innert zwei Arbeitstagen.</p>
+        <a class="btn btn-primary" href="mailto:info@bluemlicloudworks.ch">info@bluemlicloudworks.ch</a>
+      </div>
+
+    </main>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="2.6" fill="#f59e0b"/>
+              <ellipse cx="12" cy="5.4" rx="2.4" ry="3.4" fill="#2b4acb"/>
+              <ellipse cx="12" cy="18.6" rx="2.4" ry="3.4" fill="#2b4acb"/>
+              <ellipse cx="5.4" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+              <ellipse cx="18.6" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+            </svg>
+            <span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span>
+          </a>
+          <p>KI-Beratung und Datenarchitektur aus der Schweiz. Macher von horaria.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Angebot</h4>
+          <a href="/#dienstleistungen">Dienstleistungen</a>
+          <a href="https://horaria.ch">horaria.ch</a>
+        </div>
+        <div class="footer-col">
+          <h4>Firma</h4>
+          <a href="ueber.html">Über</a>
+          <a href="/#kontakt">Kontakt</a>
+        </div>
+        <div class="footer-col">
+          <h4>Kontakt</h4>
+          <a href="mailto:info@bluemlicloudworks.ch">info@bluemlicloudworks.ch</a>
+          <span>Schweiz</span>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span>© 2026 bluemli cloudworks · Alle Rechte vorbehalten</span>
+        <span><a href="impressum.html">Impressum</a></span>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    // Header: beim Runterscrollen ausblenden, beim Hochscrollen wieder einblenden
+    (function () {
+      var header = document.querySelector('header');
+      if (!header) return;
+      var lastY = window.scrollY;
+      var ticking = false;
+      function update() {
+        var y = window.scrollY;
+        if (y > lastY && y > 140) {
+          header.classList.add('head-hidden');
+        } else {
+          header.classList.remove('head-hidden');
+        }
+        lastY = y;
+        ticking = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { requestAnimationFrame(update); ticking = true; }
+      }, { passive: true });
+    })();
+    // Sprachwahl schliessen, wenn ausserhalb geklickt wird
+    document.addEventListener('click', function (e) {
+      document.querySelectorAll('details[open]').forEach(function (d) {
+        if (!d.contains(e.target)) d.removeAttribute('open');
+      });
+    });
+    // Escape schliesst offene Dropdowns
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('details[open]').forEach(function (d) {
+          d.removeAttribute('open');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

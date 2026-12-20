@@ -47,7 +47,7 @@
       header { transition: none; }
     }
     @media (max-width: 720px) {
-      header { padding: 14px 20px; }
+      header { padding: 14px 16px; gap: 16px; }
     }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
     .brand-name { font-size: 1.15rem; letter-spacing: 0.2px; white-space: nowrap; }
@@ -58,6 +58,10 @@
     .header-right { display: flex; align-items: center; gap: 26px; }
     .back-link { color: var(--ink-soft); text-decoration: none; font-size: 0.92rem; white-space: nowrap; }
     .back-link:hover { color: var(--blue); }
+    @media (max-width: 720px) {
+      .back-link { font-size: 0; }
+      .back-link::before { content: "←"; font-size: 1.3rem; }
+    }
 
     /* ---------- Sprachwahl ---------- */
     .lang-menu { position: relative; }
@@ -243,7 +247,7 @@
         <div class="footer-col">
           <h4>Firma</h4>
           <a href="/#dienstleistungen">Dienstleistungen</a>
-          <a href="/#ueber">Über</a>
+          <a href="ueber.html">Über</a>
           <a href="/#kontakt">Kontakt</a>
         </div>
         <div class="footer-col">
