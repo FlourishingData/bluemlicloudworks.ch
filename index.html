@@ -194,8 +194,12 @@
 
   /* ---------- Sections ---------- */
   section { padding: 64px 0; border-top: 1px solid var(--line); }
-  .sec-head { margin-bottom: 36px; }
+  .sec-head { margin-bottom: 20px; }
   .sec-head h2 { font-size: 1.55rem; letter-spacing: -0.01em; }
+  .sec-lead {
+    max-width: 660px; color: var(--ink-soft);
+    margin: 0 0 32px;
+  }
 
   /* ---------- Produkt ---------- */
   .product-card {
@@ -299,8 +303,8 @@
         <span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span>
       </a>
       <nav class="nav-desktop">
-        <a href="#produkt">Produkt</a>
         <a href="#dienstleistungen">Dienstleistungen</a>
+        <a href="#produkt">horaria</a>
         <a href="#ueber">Über</a>
       </nav>
     </div>
@@ -331,8 +335,8 @@
           </svg>
         </summary>
         <div class="menu-panel">
-          <a href="#produkt">Produkt</a>
           <a href="#dienstleistungen">Dienstleistungen</a>
+          <a href="#produkt">horaria</a>
           <a href="#ueber">Über</a>
           <a href="#kontakt">Kontakt</a>
           <div class="menu-sep"></div>
@@ -348,13 +352,13 @@
 
     <div class="hero">
       <div class="hero-text">
-        <div class="kicker">AI-native Firma · Schweiz</div>
-        <h1>Wir bauen Software, bei der <em>KI das Fundament</em> ist — nicht das Feigenblatt.</h1>
+        <div class="kicker">KI-Beratung · Datenarchitektur · Schweiz</div>
+        <h1>KI wird erst nützlich, wenn <em>Prozesse und Daten</em> dafür gebaut sind.</h1>
         <p>
-          bluemli cloudworks ist eine unabhängige Einzelfirma. Wir entwickeln
-          <strong>horaria</strong>, die Planungsplattform für den öffentlichen Verkehr —
-          und helfen Unternehmen, ihre Arbeit mit KI-nativen Geschäftsprozessen
-          neu zu organisieren.
+          bluemli cloudworks berät Unternehmen bei KI-nativen Geschäftsprozessen,
+          der Integration von KI in bestehende Abläufe und der Datenarchitektur
+          dahinter. Dass der Ansatz trägt, zeigt unsere eigene Plattform
+          <strong>horaria</strong> — gebaut aus langjähriger Praxis im öffentlichen Verkehr.
         </p>
         <div class="meta">
           <span>Einzelfirma</span>
@@ -379,10 +383,46 @@
       </div>
     </div>
 
+    <section id="dienstleistungen">
+      <div class="sec-head">
+        <h2>Dienstleistungen</h2>
+      </div>
+      <p class="sec-lead">
+        Wir helfen Unternehmen, KI so einzuführen, dass sie im Alltag trägt —
+        nicht als Pilotprojekt, sondern als verlässlicher Teil der Arbeit.
+        Drei Bereiche, ein Zusammenhang: Ohne klare Prozesse und saubere Daten
+        bleibt jede KI ein Feigenblatt.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <h3>KI-native Geschäftsprozesse</h3>
+          <p>Wir richten Ihre Prozesse von Grund auf so aus, dass KI-Agenten und Bots
+          sie effizient ausführen können: klar strukturierte Schritte, maschinenlesbare
+          Dokumentation, saubere Übergaben zwischen Mensch und Maschine.</p>
+        </div>
+        <div class="card">
+          <h3>KI-Integration</h3>
+          <p>KI gehört dorthin, wo Ihre Arbeit stattfindet: Wir betten sie in Ihre
+          bestehenden Systeme und Abläufe ein — Schnittstellen, Werkzeugwahl und
+          Hands-on-Begleitung für Ihr Team, pragmatisch statt Pilotprojekt-Friedhof.</p>
+        </div>
+        <div class="card">
+          <h3>Datenarchitektur</h3>
+          <p>Langjährige Erfahrung als Datenarchitekt: Datenmodelle, Plattformen und
+          Pipelines, die KI zuverlässig speisen — statt Datenchaos nachträglich zu flicken.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="produkt">
       <div class="sec-head">
-        <h2>Unser Produkt</h2>
+        <h2>Das Resultat: horaria</h2>
       </div>
+      <p class="sec-lead">
+        Dieselbe Arbeitsweise, die wir unseren Kunden anbieten, wenden wir selbst an.
+        horaria ist das Resultat: eine KI-native Plattform, entstanden aus
+        langjährigem Wissen im öffentlichen Verkehr.
+      </p>
       <div class="product-card">
         <div class="product-logo">
           <img src="assets/horaria-logo.svg" alt="horaria — Logo" width="150">
@@ -403,30 +443,6 @@
           </ul>
           <a class="btn btn-primary" href="https://horaria.ch">horaria.ch besuchen</a>
           <a class="btn btn-ghost" href="https://horaria.ch/preise.html">Preise ansehen</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="dienstleistungen">
-      <div class="sec-head">
-        <h2>Dienstleistungen</h2>
-      </div>
-      <div class="cards">
-        <div class="card">
-          <h3>KI-native Geschäftsprozesse</h3>
-          <p>Wir richten Ihre Prozesse von Grund auf so aus, dass KI-Agenten und Bots
-          sie effizient ausführen können: klar strukturierte Schritte, maschinenlesbare
-          Dokumentation, saubere Übergaben zwischen Mensch und Maschine.</p>
-        </div>
-        <div class="card">
-          <h3>Datenarchitektur</h3>
-          <p>Langjährige Erfahrung als Datenarchitekt: Datenmodelle, Plattformen und
-          Pipelines, die KI zuverlässig speisen — statt Datenchaos nachträglich zu flicken.</p>
-        </div>
-        <div class="card">
-          <h3>Beratung &amp; Enablement</h3>
-          <p>Pragmatische Begleitung bei der KI-Einführung: Werkzeugwahl,
-          Datenstrategie und Hands-on-Training für Ihr Team.</p>
         </div>
       </div>
     </section>
@@ -475,16 +491,16 @@
             </svg>
             <span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span>
           </a>
-          <p>AI-native Einzelfirma in der Schweiz. Macher von horaria.</p>
+          <p>KI-Beratung und Datenarchitektur aus der Schweiz. Macher von horaria.</p>
         </div>
         <div class="footer-col">
-          <h4>Produkt</h4>
+          <h4>Angebot</h4>
+          <a href="#dienstleistungen">Dienstleistungen</a>
           <a href="https://horaria.ch">horaria.ch</a>
-          <a href="https://horaria.ch/preise.html">Preise</a>
+          <a href="https://horaria.ch/preise.html">horaria Preise</a>
         </div>
         <div class="footer-col">
           <h4>Firma</h4>
-          <a href="#dienstleistungen">Dienstleistungen</a>
           <a href="#ueber">Über</a>
           <a href="#kontakt">Kontakt</a>
         </div>
