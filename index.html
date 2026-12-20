@@ -74,6 +74,50 @@
   }
   .nav-cta:hover { border-color: var(--blue); }
 
+  /* ---------- Sprachwahl (Desktop) ---------- */
+  .lang-menu { position: relative; }
+  .lang-menu summary {
+    list-style: none; cursor: pointer;
+    display: flex; align-items: center; gap: 7px;
+    color: var(--ink-soft); font-size: 0.92rem;
+    padding: 8px 6px; border-radius: 8px; white-space: nowrap;
+  }
+  .lang-menu summary::-webkit-details-marker { display: none; }
+  .lang-menu summary:hover { color: var(--blue); }
+  .lang-menu[open] summary { color: var(--blue); }
+  .lang-menu .chevron { transition: transform 0.2s ease; }
+  .lang-menu[open] .chevron { transform: rotate(180deg); }
+  .lang-panel {
+    position: absolute; right: 0; top: calc(100% + 10px);
+    min-width: 210px; background: #fff;
+    border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(28, 26, 23, 0.12);
+    padding: 8px; z-index: 60;
+  }
+  .lang-panel span {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 14px; border-radius: 8px; font-size: 0.98rem;
+  }
+  .lang-current { color: var(--ink); font-weight: 600; background: var(--paper-soft); }
+  .lang-soon { color: var(--ink-faint); }
+  .lang-soon small { font-size: 0.78rem; }
+
+  /* ---------- Sprachwahl im mobilen Menü ---------- */
+  .menu-sep { height: 1px; background: var(--line); margin: 8px 4px; }
+  .menu-lang-label {
+    display: block; padding: 6px 14px 2px;
+    font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .menu-lang-current {
+    display: block; padding: 11px 14px; border-radius: 8px;
+    color: var(--ink); font-weight: 600; font-size: 0.98rem;
+  }
+  .menu-lang-soon {
+    display: block; padding: 11px 14px; border-radius: 8px;
+    color: var(--ink-faint); font-size: 0.98rem;
+  }
+
   /* ---------- Hamburger (Mobile) ---------- */
   .menu { display: none; position: relative; }
   .menu summary {
@@ -99,6 +143,7 @@
   @media (max-width: 720px) {
     header { padding: 14px 20px; }
     .nav-desktop { display: none; }
+    .lang-menu { display: none; }
     .menu { display: block; }
   }
 
@@ -263,6 +308,22 @@
       <nav class="nav-desktop">
         <a href="#kontakt" class="nav-cta">Kontakt</a>
       </nav>
+      <details class="lang-menu">
+        <summary aria-label="Sprache wählen" aria-haspopup="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18M12 3c2.5 2.6 4 5.7 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.7-4-9s1.5-6.4 4-9z"/>
+          </svg>
+          <span>DE</span>
+          <svg class="chevron" width="10" height="10" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M1 1l4 4 4-4"/>
+          </svg>
+        </summary>
+        <div class="lang-panel">
+          <span class="lang-current">Deutsch <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8"/></svg></span>
+          <span class="lang-soon">English <small>bald verfügbar</small></span>
+        </div>
+      </details>
       <details class="menu">
         <summary aria-label="Menü öffnen">
           <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -274,6 +335,10 @@
           <a href="#dienstleistungen">Dienstleistungen</a>
           <a href="#ueber">Über</a>
           <a href="#kontakt">Kontakt</a>
+          <div class="menu-sep"></div>
+          <span class="menu-lang-label">Sprache</span>
+          <span class="menu-lang-current">Deutsch</span>
+          <span class="menu-lang-soon">English · bald verfügbar</span>
         </div>
       </details>
     </div>
@@ -443,11 +508,18 @@
         a.closest('details').removeAttribute('open');
       });
     });
-    // Menü schliessen, wenn ausserhalb geklickt wird
+    // Dropdowns (Menü, Sprachwahl) schliessen, wenn ausserhalb geklickt wird
     document.addEventListener('click', function (e) {
-      var menu = document.querySelector('.menu');
-      if (menu && menu.open && !menu.contains(e.target)) {
-        menu.removeAttribute('open');
+      document.querySelectorAll('details[open]').forEach(function (d) {
+        if (!d.contains(e.target)) d.removeAttribute('open');
+      });
+    });
+    // Escape schliesst offene Dropdowns
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('details[open]').forEach(function (d) {
+          d.removeAttribute('open');
+        });
       }
     });
     // Header: beim Runterscrollen ausblenden, beim Hochscrollen wieder einblenden

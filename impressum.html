@@ -59,12 +59,33 @@
     .back-link { color: var(--ink-soft); text-decoration: none; font-size: 0.92rem; white-space: nowrap; }
     .back-link:hover { color: var(--blue); }
 
-    /* ---------- Sprachumschalter ---------- */
-    .lang { font-size: 0.88rem; color: var(--ink-faint); white-space: nowrap; }
-    .lang a { color: var(--ink-faint); text-decoration: none; }
-    .lang a:hover { color: var(--blue); }
-    .lang b { color: var(--ink); font-weight: 600; }
-    .lang .sep { margin: 0 6px; color: var(--line); }
+    /* ---------- Sprachwahl ---------- */
+    .lang-menu { position: relative; }
+    .lang-menu summary {
+      list-style: none; cursor: pointer;
+      display: flex; align-items: center; gap: 7px;
+      color: var(--ink-soft); font-size: 0.92rem;
+      padding: 8px 6px; border-radius: 8px; white-space: nowrap;
+    }
+    .lang-menu summary::-webkit-details-marker { display: none; }
+    .lang-menu summary:hover { color: var(--blue); }
+    .lang-menu[open] summary { color: var(--blue); }
+    .lang-menu .chevron { transition: transform 0.2s ease; }
+    .lang-menu[open] .chevron { transform: rotate(180deg); }
+    .lang-panel {
+      position: absolute; right: 0; top: calc(100% + 10px);
+      min-width: 210px; background: #fff;
+      border: 1px solid var(--line); border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(28, 26, 23, 0.12);
+      padding: 8px; z-index: 60;
+    }
+    .lang-panel span {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 14px; border-radius: 8px; font-size: 0.98rem;
+    }
+    .lang-current { color: var(--ink); font-weight: 600; background: var(--paper-soft); }
+    .lang-soon { color: var(--ink-faint); }
+    .lang-soon small { font-size: 0.78rem; }
 
     /* ---------- Impressum ---------- */
     .legal { padding: 72px 0 88px; }
@@ -124,6 +145,22 @@
     </a>
     <div class="header-right">
       <a class="back-link" href="/">← Zurück zur Startseite</a>
+      <details class="lang-menu">
+        <summary aria-label="Sprache wählen" aria-haspopup="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18M12 3c2.5 2.6 4 5.7 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.7-4-9s1.5-6.4 4-9z"/>
+          </svg>
+          <span>DE</span>
+          <svg class="chevron" width="10" height="10" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M1 1l4 4 4-4"/>
+          </svg>
+        </summary>
+        <div class="lang-panel">
+          <span class="lang-current">Deutsch <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8"/></svg></span>
+          <span class="lang-soon">English <small>bald verfügbar</small></span>
+        </div>
+      </details>
     </div>
   </header>
 
@@ -243,6 +280,20 @@
         if (!ticking) { requestAnimationFrame(update); ticking = true; }
       }, { passive: true });
     })();
+    // Sprachwahl schliessen, wenn ausserhalb geklickt wird
+    document.addEventListener('click', function (e) {
+      document.querySelectorAll('details[open]').forEach(function (d) {
+        if (!d.contains(e.target)) d.removeAttribute('open');
+      });
+    });
+    // Escape schliesst offene Dropdowns
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('details[open]').forEach(function (d) {
+          d.removeAttribute('open');
+        });
+      }
+    });
   </script>
 </body>
 </html>
