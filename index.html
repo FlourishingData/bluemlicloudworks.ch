@@ -23,7 +23,8 @@
     --radius: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { overflow-x: clip; }
   body {
     font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
     background: var(--paper);
@@ -31,7 +32,7 @@
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 28px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
 
   /* ---------- Aufbau-Hinweis ---------- */
   .notice {
@@ -192,8 +193,13 @@
     .hero-visual { height: 320px; order: 2; }
   }
 
-  /* ---------- Sections ---------- */
-  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  /* ---------- Sections (Full-Bleed mit abwechselnden Bändern) ---------- */
+  section { padding: 72px 2000px; margin: 0 -2000px; }
+  #dienstleistungen { background: #fff; }
+  #werkstatt { background: var(--paper-soft); }
+  #produkt { background: #fff; }
+  #ueber { background: var(--paper-soft); }
+  #kontakt { background: #fff; }
   .sec-head { margin-bottom: 20px; }
   .sec-head h2 { font-size: 1.55rem; letter-spacing: -0.01em; }
   .sec-lead {
@@ -293,7 +299,7 @@
 
   .about p { color: var(--ink-soft); max-width: 62ch; margin-bottom: 14px; }
   .about .flower-note {
-    background: var(--paper-soft); border-left: 3px solid var(--amber);
+    background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--amber);
     padding: 18px 22px; border-radius: 0 10px 10px 0; margin-top: 22px;
     font-size: 0.95rem; color: var(--ink-soft);
   }
@@ -617,7 +623,7 @@
       </div>
       <div class="footer-legal">
         <span>© 2026 bluemli cloudworks · Alle Rechte vorbehalten</span>
-        <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
+        <span><a href="impressum.html">Impressum</a></span>
       </div>
     </footer>
 
