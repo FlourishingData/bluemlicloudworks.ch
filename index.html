@@ -234,12 +234,34 @@
   /* ---------- Dienstleistungen ---------- */
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
   .card {
+    display: flex; flex-direction: column;
     background: #fff; border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 28px;
+    border-radius: var(--radius); padding: 0 0 28px; overflow: hidden;
   }
-  .card h3 { font-size: 1.02rem; margin-bottom: 10px; }
+  .card > img {
+    display: block; flex: none; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+    margin-bottom: 24px; background: var(--paper-soft);
+  }
+  .card h3 { font-size: 1.02rem; margin: 0 28px 10px; }
   .card h3::before { content: "→ "; color: var(--amber); }
-  .card p { color: var(--ink-soft); font-size: 0.94rem; }
+  .card > p { color: var(--ink-soft); font-size: 0.94rem; margin: 0 28px 22px; }
+  .card-expect {
+    margin: auto 28px 0; padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .card-expect h4 {
+    margin-bottom: 10px; font-size: 0.76rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.2px; color: var(--blue-deep);
+  }
+  .card-expect ul { list-style: none; }
+  .card-expect li {
+    position: relative; padding-left: 16px; margin-top: 7px;
+    color: var(--ink-soft); font-size: 0.88rem; line-height: 1.5;
+  }
+  .card-expect li::before {
+    content: "·"; position: absolute; left: 1px; top: -1px;
+    color: var(--amber); font-weight: 700; font-size: 1.2rem;
+  }
 
   /* ---------- Über ---------- */
   .about p { color: var(--ink-soft); max-width: 62ch; margin-bottom: 14px; }
@@ -383,21 +405,56 @@
       </p>
       <div class="cards">
         <div class="card">
+          <!-- Foto: Unsplash, photo-1552664730-d307ca884978 -->
+          <img src="assets/dienstleistung-prozesse.jpg"
+               alt="Team ordnet in einem Workshop Arbeitsabläufe auf einem Whiteboard"
+               width="1200" height="800" loading="lazy" decoding="async">
           <h3>KI-native Geschäftsprozesse</h3>
-          <p>Wir richten Ihre Prozesse von Grund auf so aus, dass KI-Agenten und Bots
-          sie effizient ausführen können: klar strukturierte Schritte, maschinenlesbare
-          Dokumentation, saubere Übergaben zwischen Mensch und Maschine.</p>
+          <p>Wir zerlegen einen Arbeitsablauf in klare Schritte und bestimmen, was die KI
+          vorbereitet, was sie selbst ausführt und wo Menschen prüfen oder eingreifen.</p>
+          <div class="card-expect">
+            <h4>Das bekommen Sie</h4>
+            <ul>
+              <li>eine verständliche Prozesslandkarte,</li>
+              <li>klare Zuständigkeiten für Mensch und KI,</li>
+              <li>dokumentierte Prüf-, Freigabe- und Ausnahmeschritte.</li>
+            </ul>
+          </div>
         </div>
         <div class="card">
+          <!-- Foto: Unsplash, photo-1633356122102-3fe601e05bd2 -->
+          <img src="assets/dienstleistung-integration.jpg"
+               alt="Bildschirm mit einer technischen Systemdarstellung"
+               width="1200" height="800" loading="lazy" decoding="async">
           <h3>KI-Integration</h3>
-          <p>KI gehört dorthin, wo Ihre Arbeit stattfindet: Wir betten sie in Ihre
-          bestehenden Systeme und Abläufe ein — Schnittstellen, Werkzeugwahl und
-          Hands-on-Begleitung für Ihr Team, pragmatisch statt Pilotprojekt-Friedhof.</p>
+          <p>Die KI erhält Zugang zu den Informationen und Werkzeugen, die Ihr Team ohnehin
+          verwendet — etwa E-Mail, Dokumente, Datenbanken oder Fachanwendungen. Die Lösung
+          bleibt möglichst offen und an Ihre Systeme anpassbar.</p>
+          <div class="card-expect">
+            <h4>Das bekommen Sie</h4>
+            <ul>
+              <li>die passende Modell- und Werkzeugauswahl,</li>
+              <li>die Anbindung Ihrer bestehenden Systeme,</li>
+              <li>einen im Arbeitsalltag verwendbaren Anwendungsfall.</li>
+            </ul>
+          </div>
         </div>
         <div class="card">
+          <!-- Foto: Unsplash, photo-1544197150-b99a580bb7a8 -->
+          <img src="assets/dienstleistung-datenarchitektur.jpg"
+               alt="Netzwerkkabel an einem Server"
+               width="1200" height="800" loading="lazy" decoding="async">
           <h3>Datenarchitektur</h3>
-          <p>Langjährige Erfahrung als Datenarchitekt: Datenmodelle, Plattformen und
-          Pipelines, die KI zuverlässig speisen — statt Datenchaos nachträglich zu flicken.</p>
+          <p>Wir schaffen die Datengrundlage, damit KI verlässliche und aktuelle Informationen
+          findet — mit nachvollziehbaren Zusammenhängen und klaren Zugriffsrechten.</p>
+          <div class="card-expect">
+            <h4>Das bekommen Sie</h4>
+            <ul>
+              <li>einen Überblick über Ihre Datenquellen,</li>
+              <li>ein passendes Datenmodell und klare Schnittstellen,</li>
+              <li>belastbare Pipelines und geregelte Zugriffe.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
