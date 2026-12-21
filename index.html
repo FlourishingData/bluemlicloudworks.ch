@@ -262,7 +262,28 @@
     color: var(--amber); font-weight: 700; font-size: 1.2rem;
   }
 
-  /* ---------- Über ---------- */
+  /* ---------- Werkstatt-Teaser ---------- */
+  .journal-links { border-top: 1px solid var(--line); }
+  .journal-link {
+    display: grid; grid-template-columns: 132px 1fr 22px; gap: 20px;
+    align-items: center; padding: 20px 2px; border-bottom: 1px solid var(--line);
+    color: var(--ink); text-decoration: none;
+  }
+  .journal-link .journal-type {
+    color: var(--ink-faint); font-size: 0.72rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .journal-link h3 { font-size: 1rem; line-height: 1.45; font-weight: 600; }
+  .journal-link .journal-arrow { color: var(--blue); font-size: 1.2rem; }
+  .journal-link:hover h3 { color: var(--blue); }
+  @media (max-width: 600px) {
+    .journal-link { grid-template-columns: 1fr 18px; gap: 5px 14px; }
+    .journal-link .journal-type { grid-column: 1; }
+    .journal-link h3 { grid-column: 1; }
+    .journal-link .journal-arrow { grid-column: 2; grid-row: 1 / 3; }
+  }
+
+
   .about p { color: var(--ink-soft); max-width: 62ch; margin-bottom: 14px; }
   .about .flower-note {
     background: var(--paper-soft); border-left: 3px solid var(--amber);
@@ -299,7 +320,8 @@
   .footer-legal a:hover { color: var(--blue); }
   .footer-legal b { font-weight: 600; }
 </style>
-  <script type="module" crossorigin src="./assets/index-BoQpnm8A.js"></script>
+  <script type="module" crossorigin src="./assets/main-BV21_ume.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
 </head>
 <body>
   <div class="notice">Diese Website befindet sich im Aufbau — Inhalte werden laufend ergänzt.</div>
@@ -318,6 +340,7 @@
       </a>
       <nav class="nav-desktop">
         <a href="#dienstleistungen">Dienstleistungen</a>
+        <a href="werkstatt.html">Werkstatt</a>
         <a href="#produkt">horaria</a>
         <a href="ueber.html">Über</a>
       </nav>
@@ -350,6 +373,7 @@
         </summary>
         <div class="menu-panel">
           <a href="#dienstleistungen">Dienstleistungen</a>
+          <a href="werkstatt.html">Werkstatt</a>
           <a href="#produkt">horaria</a>
           <a href="ueber.html">Über</a>
           <a href="#kontakt">Kontakt</a>
@@ -458,6 +482,37 @@
       </div>
     </section>
 
+    <section id="werkstatt">
+      <div class="sec-head">
+        <h2>Aus der Werkstatt</h2>
+      </div>
+      <p class="sec-lead">
+        Praxisnahe Notizen zu KI, Prozessen und Datenarchitektur — mit konkreten
+        Modellen und Checklisten statt allgemeiner KI-Neuigkeiten.
+      </p>
+      <div class="journal-links">
+        <a class="journal-link" href="werkstatt/business-object-model.html">
+          <span class="journal-type">Datenarchitektur</span>
+          <h3>Was ist ein Business Object Model – und warum macht es KI erst nützlich?</h3>
+          <span class="journal-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="journal-link" href="werkstatt/ki-nativer-prozess.html">
+          <span class="journal-type">KI-native Prozesse</span>
+          <h3>Wie wird aus einem Geschäftsprozess ein KI-nativer Prozess?</h3>
+          <span class="journal-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="journal-link" href="werkstatt/eignungskriterien.html">
+          <span class="journal-type">Orientierung</span>
+          <h3>Sieben Kriterien, ob sich ein Prozess für KI-Agenten eignet</h3>
+          <span class="journal-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p style="margin-top: 22px;">
+        <a href="werkstatt.html" style="color: var(--blue); text-decoration: none; font-weight: 600;">
+          Alle Werkstatt-Beiträge →</a>
+      </p>
+    </section>
+
     <section id="produkt">
       <div class="sec-head">
         <h2>Aus der eigenen Werkstatt: horaria</h2>
@@ -544,6 +599,7 @@
         <div class="footer-col">
           <h4>Angebot</h4>
           <a href="#dienstleistungen">Dienstleistungen</a>
+          <a href="werkstatt.html">Werkstatt</a>
           <a href="https://horaria.ch">horaria.ch</a>
           <a href="https://horaria.ch/preise.html">horaria Preise</a>
         </div>

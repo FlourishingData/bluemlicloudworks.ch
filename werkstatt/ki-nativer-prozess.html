@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wie wird ein Prozess KI-nativ? | bluemli cloudworks</title>
+  <meta name="description" content="Ein praktikables Transformationsverfahren in sechs Schritten: Ist-Prozess, Aktivitäten einordnen, Agent Contract, hybride Modellierung, Kontrollen und schrittweise Autonomie.">
+  <meta name="theme-color" content="#faf7f1">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="alternate" hreflang="de" href="https://bluemlicloudworks.ch/werkstatt/ki-nativer-prozess.html">
+  <link rel="alternate" hreflang="x-default" href="https://bluemlicloudworks.ch/werkstatt/ki-nativer-prozess.html">
+  <script type="module" crossorigin src="../assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="../assets/werkstatt-BqvJPizr.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/werkstatt-Dj67kOFc.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/" aria-label="bluemli cloudworks — Startseite"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="2.6" fill="#f59e0b"/><ellipse cx="12" cy="5.4" rx="2.4" ry="3.4" fill="#2b4acb"/><ellipse cx="12" cy="18.6" rx="2.4" ry="3.4" fill="#2b4acb"/><ellipse cx="5.4" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/><ellipse cx="18.6" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/></svg><span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span></a>
+    <div class="header-right">
+      <a class="back-link" href="/werkstatt.html">← Zurück zur Werkstatt</a>
+      <details class="lang-menu"><summary aria-label="Sprache wählen" aria-haspopup="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 5.7 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.7-4-9s1.5-6.4 4-9z"/></svg><span>DE</span><svg class="chevron" width="10" height="10" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></summary><div class="lang-panel"><span class="lang-current">Deutsch ✓</span><span class="lang-soon">English <small>bald verfügbar</small></span></div></details>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main class="article">
+      <header class="article-header">
+        <div class="kicker">Aus der Werkstatt</div>
+        <span class="article-meta">KI-native Prozesse · 11 Minuten Lesezeit</span>
+        <h1>Wie wird aus einem Geschäftsprozess ein KI-nativer Prozess?</h1>
+        <p class="article-lead">Nicht, indem man jede Aktivität einem Agenten übergibt. Ein tragfähiger KI-nativer Prozess ist meist hybrid: klassische Automatisierung, verbindliche Regeln, flexible Agenten und menschliche Entscheidungen arbeiten zusammen.</p>
+        <div class="article-byline"><span>Von Raphael Blümli</span><time datetime="2026-12-21">21. Dezember 2026</time></div>
+      </header>
+
+      <article class="article-body">
+        <p>Der entscheidende Unterschied liegt nicht darin, ob irgendwo im Ablauf ein KI-Modell aufgerufen wird. Ein KI-nativer Prozess ist von Grund auf so gestaltet, dass Informationen, Entscheidungen, Werkzeuge und Verantwortlichkeiten zwischen Mensch und Software klar verteilt sind.</p>
+        <p>Das folgende sechsstufige Verfahren hilft dabei, einen bestehenden Prozess schrittweise zu transformieren, ohne Kontrolle und Betriebssicherheit gegen vage Automatisierungshoffnungen einzutauschen.</p>
+
+        <div class="step">
+          <span class="step-number">1</span>
+          <div>
+            <h2>Den Ist-Prozess vollständig aufnehmen</h2>
+            <p>Beginnen Sie nicht mit einem Agentenentwurf, sondern mit dem tatsächlichen Arbeitsablauf. BPMN eignet sich als gemeinsame Darstellung für Fachbereich, IT und Architektur.</p>
+            <p>Dokumentiert werden sollten:</p>
+            <ul>
+              <li>Auslöser und erwartetes Ergebnis,</li>
+              <li>Aktivitäten und Verantwortliche,</li>
+              <li>Eingaben, Datenquellen und verwendete Systeme,</li>
+              <li>Entscheidungen und Geschäftsregeln,</li>
+              <li>Ausnahmen, Rückfragen und Schleifen,</li>
+              <li>Durchlaufzeit, Kosten, Qualität und Fehlerquoten.</li>
+            </ul>
+            <div class="callout"><span class="callout-title">Der Idealablauf reicht nicht.</span><p>Gerade Rückfragen, unleserliche Eingaben, fehlende Daten und manuelle Sonderfälle bestimmen später, wie autonom ein Agent arbeiten darf. Diese Wirklichkeit gehört von Anfang an ins Modell.</p></div>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="step-number">2</span>
+          <div>
+            <h2>Nicht den ganzen Prozess «agentifizieren»</h2>
+            <p>Jede Aktivität wird anhand ihrer Entscheidungslogik eingeordnet. Vier Kategorien schaffen eine pragmatische Aufteilung:</p>
+          </div>
+        </div>
+        <div class="decision-grid">
+          <div class="decision-card"><h3>Deterministisch automatisieren</h3><p>Feste Berechnungen, Validierungen und Systembuchungen mit eindeutigem Ergebnis.</p></div>
+          <div class="decision-card"><h3>Regelbasiert entscheiden</h3><p>Freigabegrenzen und verbindliche Prüfungen, vorzugsweise explizit mit DMN beschrieben.</p></div>
+          <div class="decision-card"><h3>Agentisch bearbeiten</h3><p>Unstrukturierte Informationen auswerten, Rückfragen koordinieren, Varianten erzeugen oder flexible nächste Schritte bestimmen.</p></div>
+          <div class="decision-card"><h3>Menschlich entscheiden</h3><p>Rechtlich, finanziell oder ethisch folgenreiche und schwer umkehrbare Entscheidungen.</p></div>
+        </div>
+        <p>So entsteht kein vollständig autonomer Ablauf, sondern ein <strong>hybrider Prozess</strong>. Die KI erhält dort Flexibilität, wo sie einen Mehrwert bringt. Verbindliche Berechnungen und Entscheidungen bleiben dort, wo sie prüfbar und reproduzierbar sind.</p>
+
+        <div class="step">
+          <span class="step-number">3</span>
+          <div>
+            <h2>Für jeden Agenten einen verbindlichen Agent Contract definieren</h2>
+            <p>Ein Agent soll nicht nur einen Prompt erhalten, sondern einen expliziten fachlichen und operativen Rahmen. Der Agent Contract macht diesen Rahmen überprüfbar.</p>
+            <p>Er legt mindestens fest:</p>
+            <ul class="check-list">
+              <li>Ziel und messbares Erfolgskriterium,</li>
+              <li>Eingaben und zulässige Datenquellen,</li>
+              <li>verfügbare Werkzeuge und Systemzugriffe,</li>
+              <li>erlaubte und verbotene Handlungen,</li>
+              <li>finanzielle und operative Befugnisse,</li>
+              <li>Qualitäts- und Sicherheitsgrenzen,</li>
+              <li>Eskalationsbedingungen und menschliche Freigaben,</li>
+              <li>Protokollierungs- und Nachweispflichten,</li>
+              <li>Fallback und Abbruchmöglichkeit.</li>
+            </ul>
+            <p>Diese Begrenzung wird auch als <strong>framed autonomy</strong> beschrieben: Der Agent kann selbst Wege zum Ziel wählen, handelt aber innerhalb eines expliziten fachlichen und normativen Rahmens.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="step-number">4</span>
+          <div>
+            <h2>Den Soll-Prozess hybrid modellieren</h2>
+            <p>Für die Umsetzung ist eine Aufteilung nach Zweck sinnvoll:</p>
+            <ul>
+              <li><strong>BPMN</strong> für den verbindlichen äusseren Prozessrahmen und die Orchestrierung,</li>
+              <li><strong>DMN</strong> für nicht verhandelbare Regeln und Entscheidungen,</li>
+              <li><strong>CMMN</strong> für flexible, wissensintensive Fallbearbeitung,</li>
+              <li>eine <strong>Agentenspezifikation</strong> für Ziele, Wissen, Werkzeuge, Autonomie und Eskalation.</li>
+            </ul>
+            <p>BPMN allein beschreibt nicht sämtliche Eigenschaften eines Agenten. Agentenrollen, Befugnisse und Autonomiegrenzen sollten deshalb ergänzend dokumentiert und mit den betreffenden Prozessaktivitäten verknüpft werden.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="step-number">5</span>
+          <div>
+            <h2>Kontrollen direkt in den Prozess einbauen</h2>
+            <p>Kontrolle ist nicht ein Dashboard, das später ergänzt wird. Sie gehört in den Ablauf selbst. Dazu gehören insbesondere:</p>
+            <ul>
+              <li>Freigaben vor irreversiblen Aktionen,</li>
+              <li>minimale System- und Datenberechtigungen,</li>
+              <li>Funktionstrennung zwischen Ausführen und Prüfen,</li>
+              <li>vollständige Aktions- und Entscheidungsprotokolle,</li>
+              <li>Zeit- und Kostenlimits,</li>
+              <li>Wiederholungs- und Kompensationslogik,</li>
+              <li>ein sicherer klassischer Fallback-Prozess,</li>
+              <li>die Möglichkeit, den Agenten sofort zu stoppen.</li>
+            </ul>
+            <p>Wichtig ist auch, was bei Unsicherheit geschieht. Ein guter Agent muss eine Aufgabe nicht um jeden Preis abschliessen. <strong>Eskalieren und Abbrechen sind definierte Ergebnisse, keine Niederlagen.</strong></p>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="step-number">6</span>
+          <div>
+            <h2>Erst simulieren, dann schrittweise Autonomie erhöhen</h2>
+            <p>Ein direkter Sprung vom Proof of Concept zur produktiven Autonomie lässt die wichtigsten Lernerfahrungen aus. Ein kontrollierter Rollout sieht dagegen so aus:</p>
+          </div>
+        </div>
+        <div class="rollout" aria-label="Rollout-Stufen">
+          <span>Historische Testfälle</span><b>→</b><span>Simulation</span><b>→</b><span>Shadow Mode</span><b>→</b><span>Pilot mit Freigabe</span><b>→</b><span>Kontrollierte Autonomie</span>
+        </div>
+        <p>Im <strong>Shadow Mode</strong> erstellt der Agent Vorschläge und protokolliert geplante Aktionen, ohne echte Veränderungen auszulösen. So lassen sich Entscheidungen mit dem bisherigen Prozess vergleichen, bevor reale Auswirkungen entstehen.</p>
+        <p>Gemessen werden sollten nicht nur Durchlaufzeit und Kosten, sondern auch:</p>
+        <ul>
+          <li>fachliche Korrektheit,</li>
+          <li>Eskalationsquote,</li>
+          <li>untersagte oder fehlgeschlagene Aktionen,</li>
+          <li>manuelle Nacharbeit,</li>
+          <li>Stabilität bei Ausnahmen und unvollständigen Eingaben.</li>
+        </ul>
+        <p>Erst wenn diese Beobachtungen einen belastbaren Rahmen ergeben, wird der Autonomiegrad erweitert — idealerweise für einen klar begrenzten Aufgabenbereich nach dem anderen.</p>
+
+        <div class="callout">
+          <span class="callout-title">Das Ziel ist nicht maximale Autonomie.</span>
+          <p>Das Ziel ist ein wirtschaftlich und fachlich besserer Prozess, dessen Entscheidungen nachvollziehbar bleiben. Manchmal bedeutet das ein hohes Mass an Agentenarbeit; manchmal nur einen guten Entwurf und eine zuverlässige Vorbereitung für den Menschen.</p>
+        </div>
+
+        <nav class="article-nav" aria-label="Weitere Artikel">
+          <a href="/werkstatt/business-object-model.html">← Vorheriger Beitrag: Business Object Model</a>
+          <a href="/werkstatt/eignungskriterien.html">Nächster Beitrag: Eignungskriterien →</a>
+        </nav>
+      </article>
+
+      <section class="cta-box">
+        <h2>Welcher Prozess soll KI-nativer werden?</h2>
+        <p>Ich helfe Ihnen, den Ist-Ablauf aufzunehmen, Aktivitäten sinnvoll zu verteilen und einen kontrollierbaren Zielprozess zu gestalten.</p>
+        <a class="btn btn-primary" href="mailto:info@bluemlicloudworks.ch">Prozess besprechen</a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="2.6" fill="#f59e0b"/><ellipse cx="12" cy="5.4" rx="2.4" ry="3.4" fill="#2b4acb"/><ellipse cx="12" cy="18.6" rx="2.4" ry="3.4" fill="#2b4acb"/><ellipse cx="5.4" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/><ellipse cx="18.6" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/></svg><span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span></a><p>KI-Beratung und Datenarchitektur aus der Schweiz. Macher von horaria.</p></div>
+        <div class="footer-col"><h4>Entdecken</h4><a href="/werkstatt.html">Werkstatt</a><a href="/#dienstleistungen">Dienstleistungen</a><a href="/ueber.html">Über</a></div>
+        <div class="footer-col"><h4>Kontakt</h4><a href="mailto:info@bluemlicloudworks.ch">info@bluemlicloudworks.ch</a><span>Schweiz</span></div>
+      </div>
+      <div class="footer-legal"><span>© 2026 bluemli cloudworks · Alle Rechte vorbehalten</span><span><a href="/impressum.html">Impressum</a></span></div>
+    </footer>
+  </div>
+</body>
+</html>
