@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datenschutz — bluemli cloudworks</title>
+  <meta name="description" content="Datenschutzerklärung von bluemli cloudworks gemäss Schweizer Datenschutzgesetz (DSG)." />
+  <meta name="theme-color" content="#faf7f1" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="alternate" hreflang="de" href="https://bluemlicloudworks.ch/datenschutz.html" />
+  <link rel="alternate" hreflang="x-default" href="https://bluemlicloudworks.ch/datenschutz.html" />
+  <style>
+    :root {
+      --paper: #faf7f1;
+      --paper-soft: #f3efe6;
+      --ink: #1c1a17;
+      --ink-soft: #57524a;
+      --ink-faint: #8b857a;
+      --line: #e2dccf;
+      --blue: #2b4acb;
+      --blue-deep: #1e3591;
+      --amber: #f59e0b;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 28px; }
+
+    /* ---------- Header (volle Breite) ---------- */
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 28px;
+      padding: 20px 32px; border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 50;
+      background: var(--paper);
+      transition: transform 0.32s ease;
+    }
+    header.head-hidden { transform: translateY(-110%); }
+    @media (prefers-reduced-motion: reduce) {
+      header { transition: none; }
+    }
+    @media (max-width: 720px) {
+      header { padding: 14px 16px; gap: 16px; }
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-size: 1.15rem; letter-spacing: 0.2px; white-space: nowrap; }
+    header .brand { gap: 11px; }
+    header .brand-name { font-size: 1.32rem; }
+    .brand-name b { font-weight: 700; }
+    .brand-name span { font-weight: 400; color: var(--ink-soft); }
+    .header-right { display: flex; align-items: center; gap: 26px; }
+    .back-link { color: var(--ink-soft); text-decoration: none; font-size: 0.92rem; white-space: nowrap; }
+    .back-link:hover { color: var(--blue); }
+    @media (max-width: 720px) {
+      .back-link { font-size: 0; }
+      .back-link::before { content: "←"; font-size: 1.3rem; }
+    }
+
+    /* ---------- Sprachwahl ---------- */
+    .lang-menu { position: relative; }
+    .lang-menu summary {
+      list-style: none; cursor: pointer;
+      display: flex; align-items: center; gap: 7px;
+      color: var(--ink-soft); font-size: 0.92rem;
+      padding: 8px 6px; border-radius: 8px; white-space: nowrap;
+    }
+    .lang-menu summary::-webkit-details-marker { display: none; }
+    .lang-menu summary:hover { color: var(--blue); }
+    .lang-menu[open] summary { color: var(--blue); }
+    .lang-menu .chevron { transition: transform 0.2s ease; }
+    .lang-menu[open] .chevron { transform: rotate(180deg); }
+    .lang-panel {
+      position: absolute; right: 0; top: calc(100% + 10px);
+      min-width: 210px; background: #fff;
+      border: 1px solid var(--line); border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(28, 26, 23, 0.12);
+      padding: 8px; z-index: 60;
+    }
+    .lang-panel span {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 14px; border-radius: 8px; font-size: 0.98rem;
+    }
+    .lang-current { color: var(--ink); font-weight: 600; background: var(--paper-soft); }
+    .lang-soon { color: var(--ink-faint); }
+    .lang-soon small { font-size: 0.78rem; }
+
+    /* ---------- Datenschutz ---------- */
+    .legal { padding: 72px 0 88px; }
+    .legal h1 { font-size: 2.2rem; letter-spacing: -0.02em; margin-bottom: 40px; }
+    .legal h2 {
+      font-size: 1.05rem; margin: 36px 0 10px;
+      padding-top: 26px; border-top: 1px solid var(--line);
+    }
+    .legal h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+    .legal p { color: var(--ink-soft); max-width: 62ch; margin-bottom: 10px; }
+    .legal ul { color: var(--ink-soft); max-width: 62ch; margin: 0 0 10px 22px; }
+    .legal li { margin: 5px 0; padding-left: 4px; }
+    .legal a { color: var(--blue); text-decoration: none; }
+    .legal a:hover { text-decoration: underline; }
+    .legal .stand { color: var(--ink-faint); font-size: 0.86rem; }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--line); padding: 56px 0 42px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr;
+      gap: 36px; margin-bottom: 44px;
+    }
+    @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
+    @media (max-width: 460px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand p { color: var(--ink-faint); font-size: 0.9rem; margin-top: 16px; max-width: 30ch; }
+    .footer-col h4 {
+      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 1.6px;
+      color: var(--ink-faint); font-weight: 700; margin-bottom: 16px;
+    }
+    .footer-col a, .footer-col span {
+      display: block; color: var(--ink-soft); text-decoration: none;
+      font-size: 0.92rem; margin-bottom: 9px;
+    }
+    .footer-col a:hover { color: var(--blue); }
+    .footer-legal {
+      border-top: 1px solid var(--line); padding-top: 26px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      color: var(--ink-faint); font-size: 0.84rem;
+    }
+    .footer-legal a { color: var(--ink-faint); text-decoration: none; }
+    .footer-legal a:hover { color: var(--blue); }
+    .footer-legal b { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="2.6" fill="#f59e0b"/>
+        <ellipse cx="12" cy="5.4" rx="2.4" ry="3.4" fill="#2b4acb"/>
+        <ellipse cx="12" cy="18.6" rx="2.4" ry="3.4" fill="#2b4acb"/>
+        <ellipse cx="5.4" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+        <ellipse cx="18.6" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+      </svg>
+      <span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span>
+    </a>
+    <div class="header-right">
+      <a class="back-link" href="/">← Zurück zur Startseite</a>
+      <details class="lang-menu">
+        <summary aria-label="Sprache wählen" aria-haspopup="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18M12 3c2.5 2.6 4 5.7 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.7-4-9s1.5-6.4 4-9z"/>
+          </svg>
+          <span>DE</span>
+          <svg class="chevron" width="10" height="10" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M1 1l4 4 4-4"/>
+          </svg>
+        </summary>
+        <div class="lang-panel">
+          <span class="lang-current">Deutsch <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8"/></svg></span>
+          <span class="lang-soon">English <small>bald verfügbar</small></span>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <main class="legal">
+      <h1>Datenschutzerklärung</h1>
+
+      <p class="stand">Stand: 21. Dezember 2026</p>
+
+      <h2>Verantwortliche Stelle</h2>
+      <p>
+        bluemli cloudworks<br />
+        Raphael Blümli<br />
+        Unterdorf 6<br />
+        3303 Zuzwil<br />
+        Schweiz
+      </p>
+      <p>E-Mail: <a href="mailto:info@bluemlicloudworks.ch">info@bluemlicloudworks.ch</a></p>
+
+      <h2>Kurzüberblick</h2>
+      <p>
+        Diese Website setzt keine Cookies, verwendet kein Tracking und bindet keine
+        Analyse-Werkzeuge oder Social-Media-Plugins ein. Es werden keine
+        personenbezogenen Daten zu Marketing- oder Profiling-Zwecken bearbeitet.
+      </p>
+
+      <h2>Hosting und Server-Logdateien</h2>
+      <p>
+        Diese Website wird bei GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street,
+        San Francisco, CA 94107, USA) gehostet. Beim Aufruf der Seiten verarbeitet der
+        Hosting-Anbieter technisch notwendige Logdaten, insbesondere:
+      </p>
+      <ul>
+        <li>IP-Adresse</li>
+        <li>Datum und Uhrzeit des Aufrufs</li>
+        <li>aufgerufene Seite bzw. Datei</li>
+        <li>Browsertyp und -version sowie Betriebssystem</li>
+        <li>Referrer-URL (zuvor besuchte Seite)</li>
+      </ul>
+      <p>
+        Diese Bearbeitung erfolgt zum Zweck der Bereitstellung und des sicheren Betriebs
+        der Website. Die Daten werden nicht von uns ausgewertet und von GitHub nach
+        kurzer Frist gelöscht. Details finden Sie in der
+        <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.
+        Durch die Speicherung in den USA erfolgt eine Datenübermittlung ins Ausland.
+      </p>
+
+      <h2>Kontaktaufnahme per E-Mail</h2>
+      <p>
+        Bei der Kontaktaufnahme per E-Mail (Name, E-Mail-Adresse, Inhalt der Nachricht)
+        verwenden wir Ihre Angaben ausschliesslich zur Bearbeitung Ihrer Anfrage. Die
+        Daten werden nach Abschluss der Bearbeitung gelöscht, sofern keine gesetzlichen
+        Aufbewahrungspflichten bestehen.
+      </p>
+
+      <h2>Ihre Rechte</h2>
+      <p>
+        Sie haben nach dem Schweizer Datenschutzgesetz jederzeit das Recht auf:
+      </p>
+      <ul>
+        <li>Auskunft über Ihre bei uns gespeicherten Personendaten (Art. 25 DSG)</li>
+        <li>Berichtigung unrichtiger Daten (Art. 32 DSG)</li>
+        <li>Löschung Ihrer Daten (Art. 32 DSG)</li>
+        <li>Widerspruch gegen bestimmte Datenbearbeitungen</li>
+      </ul>
+      <p>
+        Wenden Sie sich hierzu an <a href="mailto:info@bluemlicloudworks.ch">info@bluemlicloudworks.ch</a>.
+        Wir bearbeiten Ihre Anfrage innert der gesetzlichen Frist.
+      </p>
+
+      <h2>Beschwerderecht</h2>
+      <p>
+        Wenn Sie der Ansicht sind, dass die Bearbeitung Ihrer Personendaten gegen das DSG
+        verstösst, können Sie sich jederzeit an den Eidgenössischen Datenschutz- und
+        Öffentlichkeitsbeauftragten (EDÖB) wenden:
+      </p>
+      <p>
+        Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter<br />
+        Feldeggweg 1<br />
+        3003 Bern<br />
+        <a href="https://www.edoeb.admin.ch">www.edoeb.admin.ch</a>
+      </p>
+
+      <h2>Geltendes Recht</h2>
+      <p>
+        Die Datenbearbeitung auf dieser Website untersteht dem Schweizerischen
+        Datenschutzgesetz (DSG) in der Fassung vom 1. September 2023.
+      </p>
+    </main>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="2.6" fill="#f59e0b"/>
+              <ellipse cx="12" cy="5.4" rx="2.4" ry="3.4" fill="#2b4acb"/>
+              <ellipse cx="12" cy="18.6" rx="2.4" ry="3.4" fill="#2b4acb"/>
+              <ellipse cx="5.4" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+              <ellipse cx="18.6" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+            </svg>
+            <span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span>
+          </a>
+          <p>AI-native Einzelfirma in der Schweiz. Macher von horaria.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Produkt</h4>
+          <a href="https://horaria.ch">horaria.ch</a>
+          <a href="https://horaria.ch/preise.html">Preise</a>
+        </div>
+        <div class="footer-col">
+          <h4>Firma</h4>
+          <a href="/#dienstleistungen">Dienstleistungen</a>
+          <a href="ueber.html">Über</a>
+          <a href="/#kontakt">Kontakt</a>
+        </div>
+        <div class="footer-col">
+          <h4>Kontakt</h4>
+          <a href="mailto:info@bluemlicloudworks.ch">info@bluemlicloudworks.ch</a>
+          <span>Schweiz</span>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span>© 2026 bluemli cloudworks · Alle Rechte vorbehalten</span>
+        <span><a href="impressum.html">Impressum</a> · <b>Datenschutz</b></span>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    // Header: beim Runterscrollen ausblenden, beim Hochscrollen wieder einblenden
+    (function () {
+      var header = document.querySelector('header');
+      if (!header) return;
+      var lastY = window.scrollY;
+      var ticking = false;
+      function update() {
+        var y = window.scrollY;
+        if (y > lastY && y > 140) {
+          header.classList.add('head-hidden');
+        } else {
+          header.classList.remove('head-hidden');
+        }
+        lastY = y;
+        ticking = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { requestAnimationFrame(update); ticking = true; }
+      }, { passive: true });
+    })();
+    // Sprachwahl schliessen, wenn ausserhalb geklickt wird
+    document.addEventListener('click', function (e) {
+      document.querySelectorAll('details[open]').forEach(function (d) {
+        if (!d.contains(e.target)) d.removeAttribute('open');
+      });
+    });
+    // Escape schliesst offene Dropdowns
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('details[open]').forEach(function (d) {
+          d.removeAttribute('open');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
