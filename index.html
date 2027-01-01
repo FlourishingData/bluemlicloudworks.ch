@@ -291,8 +291,24 @@
   [hidden] { display: none !important; }
   section { padding: 68px 2000px; margin: 0 -2000px; scroll-margin-top: 24px; }
   #dienstleistungen, #produkt { background: #fff; border-top: 1px solid var(--line); }
-  .sec-head { margin-bottom: 20px; }
+  .sec-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
   .sec-head h2 { font-size: 1.55rem; letter-spacing: -0.01em; }
+  .panel-close {
+    appearance: none; font: inherit; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--paper); color: var(--ink-soft);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 15px; font-size: 0.88rem; font-weight: 600;
+    transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+  }
+  .panel-close:hover { border-color: var(--blue); color: var(--blue); background: #f7f9ff; }
+  .panel-close:focus-visible { outline: 3px solid rgba(43, 74, 203, 0.3); outline-offset: 2px; }
+  .panel-end-close { margin-top: 30px; display: flex; justify-content: center; }
+  .panel-end-close .panel-close {
+    background: #fff; color: var(--blue); border-color: var(--blue);
+    padding: 11px 24px; font-size: 0.95rem; border-radius: 10px;
+  }
+  .panel-end-close .panel-close:hover { background: #eef2ff; }
   .sec-lead {
     max-width: 660px; color: var(--ink-soft);
     margin: 0 0 32px;
@@ -537,6 +553,10 @@
     <section id="dienstleistungen" aria-labelledby="tile-dienstleistungen" hidden>
       <div class="sec-head">
         <h2>Dienstleistungen</h2>
+        <button type="button" class="panel-close" data-close-panel aria-label="Abschnitt Dienstleistungen zuklappen">
+          Zuklappen
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg>
+        </button>
       </div>
       <p class="sec-lead">
         Wir helfen Unternehmen, KI so einzuführen, dass sie im Alltag trägt —
@@ -605,11 +625,21 @@
           </div>
         </div>
       </div>
+      <div class="panel-end-close">
+        <button type="button" class="panel-close" data-close-panel>
+          Abschnitt zuklappen
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg>
+        </button>
+      </div>
     </section>
 
     <section id="produkt" aria-labelledby="tile-horaria" hidden>
       <div class="sec-head">
         <h2>horaria — unsere eigene Plattform</h2>
+        <button type="button" class="panel-close" data-close-panel aria-label="Abschnitt horaria zuklappen">
+          Zuklappen
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg>
+        </button>
       </div>
       <p class="sec-lead">
         Was wir unseren Kunden anbieten, leben wir selbst: horaria entsteht nach
@@ -637,6 +667,12 @@
           <a class="btn btn-primary" href="https://horaria.ch">horaria.ch besuchen</a>
           <a class="btn btn-ghost" href="https://horaria.ch/preise.html">Preise ansehen</a>
         </div>
+      </div>
+      <div class="panel-end-close">
+        <button type="button" class="panel-close" data-close-panel>
+          Abschnitt zuklappen
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg>
+        </button>
       </div>
     </section>
 
@@ -764,6 +800,18 @@
           setOpen(id);
           scrollToPanel(id);
           history.pushState(null, '', hash);
+        });
+      });
+
+      // Zuklapp-Buttons im Abschnitt: schliessen und sanft zum Start zurückscrollen
+      document.querySelectorAll('[data-close-panel]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setOpen(null);
+          if (panelForHash(location.hash)) {
+            history.replaceState(null, '', location.pathname + location.search);
+          }
+          var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' });
         });
       });
 
