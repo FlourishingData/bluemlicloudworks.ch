@@ -185,12 +185,12 @@
 
   .offer-tile {
     appearance: none; width: 100%; text-align: left; cursor: pointer;
-    display: flex; flex-direction: column; gap: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
     background: #fff; color: var(--ink);
     border: 1.5px solid var(--line); border-radius: 18px;
-    padding: 28px 30px 26px;
+    padding: 28px 30px;
     font: inherit;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
   }
   .offer-tile:hover {
     border-color: #aebbf0;
@@ -201,37 +201,29 @@
     outline: 3px solid rgba(43, 74, 203, 0.3);
     outline-offset: 3px;
   }
-  .offer-tile[aria-selected="true"] {
+  .offer-tile[aria-expanded="true"] {
+    background: #f7f9ff;
     border-color: var(--blue);
-    box-shadow: 0 0 0 1px var(--blue), 0 16px 36px rgba(43, 74, 203, 0.11);
+    box-shadow: 0 0 0 1px var(--blue), 0 16px 36px rgba(43, 74, 203, 0.1);
   }
-  .offer-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .offer-tile-kicker {
-    display: block; font-size: 0.75rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 1.8px; color: var(--blue);
-    margin-bottom: 6px;
-  }
+  .offer-tile-body { display: flex; flex-direction: column; gap: 8px; }
   .offer-tile-title {
-    display: block; font-size: 1.75rem; font-weight: 700;
+    display: block; font-size: 1.7rem; font-weight: 700;
     letter-spacing: -0.02em; line-height: 1.2; color: var(--ink);
   }
-  .offer-tile-arrow {
-    flex: none; width: 38px; height: 38px; border-radius: 50%;
-    border: 1px solid var(--line); color: var(--ink-soft);
+  .offer-tile-text {
+    display: block; font-size: 0.99rem; line-height: 1.5; color: var(--ink-soft);
+  }
+  .offer-tile-chevron {
+    flex: none; color: var(--ink-soft);
     display: inline-flex; align-items: center; justify-content: center;
-    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    transition: transform 0.2s ease, color 0.2s ease;
   }
-  .offer-tile[aria-selected="true"] .offer-tile-arrow {
-    background: var(--blue); border-color: var(--blue); color: #fff;
-  }
-  .offer-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-  .offer-tags > span {
-    font-size: 0.88rem; line-height: 1.4; color: var(--ink-soft);
-    background: var(--paper); border: 1px solid var(--line);
-    border-radius: 999px; padding: 5px 13px;
+  .offer-tile[aria-expanded="true"] .offer-tile-chevron {
+    transform: rotate(180deg); color: var(--blue);
   }
   @media (prefers-reduced-motion: reduce) {
-    .offer-tile { transition: none; }
+    .offer-tile, .offer-tile-chevron { transition: none; }
     .offer-tile:hover { transform: none; }
   }
 
@@ -259,13 +251,13 @@
     }
     .hero-tiles { gap: 14px; }
     .offer-tile { padding: 22px 22px 20px; }
-    .offer-tile-title { font-size: 1.45rem; }
+    .offer-tile-title { font-size: 1.4rem; }
+    .offer-tile-text { font-size: 0.95rem; }
     .hero-visual { height: 300px; max-width: none; margin-top: 4px; }
   }
 
-  /* ---------- Ausgewählter Abschnitt (Tabpanels) ---------- */
+  /* ---------- Einblendbare Abschnitte unter dem Hero ---------- */
   [hidden] { display: none !important; }
-  section[role="tabpanel"] { outline: none; }
   section { padding: 68px 2000px; margin: 0 -2000px; scroll-margin-top: 76px; }
   #dienstleistungen, #produkt { background: #fff; border-top: 1px solid var(--line); }
   .sec-head { margin-bottom: 20px; }
@@ -500,40 +492,26 @@
         </p>
       </div>
 
-      <div class="hero-tiles" role="tablist" aria-label="Angebot wählen" aria-orientation="vertical">
-        <button class="offer-tile" type="button" role="tab" id="tab-dienstleistungen"
-                aria-controls="dienstleistungen" aria-selected="true">
-          <span class="offer-tile-top">
-            <span>
-              <span class="offer-tile-kicker">Beratung &amp; Umsetzung</span>
-              <span class="offer-tile-title">Dienstleistungen</span>
-            </span>
-            <span class="offer-tile-arrow" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9"/></svg>
-            </span>
+      <div class="hero-tiles" aria-label="Angebot wählen">
+        <button class="offer-tile" type="button" id="tile-dienstleistungen"
+                aria-controls="dienstleistungen" aria-expanded="false">
+          <span class="offer-tile-body">
+            <span class="offer-tile-title">Dienstleistungen</span>
+            <span class="offer-tile-text">KI-native Prozesse · KI-Integration · Datenarchitektur</span>
           </span>
-          <span class="offer-tags" aria-hidden="true">
-            <span>KI-native Prozesse</span>
-            <span>KI-Integration</span>
-            <span>Datenarchitektur</span>
+          <span class="offer-tile-chevron" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7.5l5 5 5-5"/></svg>
           </span>
         </button>
 
-        <button class="offer-tile" type="button" role="tab" id="tab-horaria"
-                aria-controls="produkt" aria-selected="false" tabindex="-1">
-          <span class="offer-tile-top">
-            <span>
-              <span class="offer-tile-kicker">Eigene Plattform · ÖV</span>
-              <span class="offer-tile-title">horaria</span>
-            </span>
-            <span class="offer-tile-arrow" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9"/></svg>
-            </span>
+        <button class="offer-tile" type="button" id="tile-horaria"
+                aria-controls="produkt" aria-expanded="false">
+          <span class="offer-tile-body">
+            <span class="offer-tile-title">horaria</span>
+            <span class="offer-tile-text">Fahrplanplanung · Umläufe · Dienstplanung</span>
           </span>
-          <span class="offer-tags" aria-hidden="true">
-            <span>Fahrplanplanung</span>
-            <span>Umläufe</span>
-            <span>Dienstplanung</span>
+          <span class="offer-tile-chevron" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7.5l5 5 5-5"/></svg>
           </span>
         </button>
       </div>
@@ -555,7 +533,7 @@
       </div>
     </div>
 
-    <section id="dienstleistungen" role="tabpanel" aria-labelledby="tab-dienstleistungen">
+    <section id="dienstleistungen" aria-labelledby="tile-dienstleistungen" hidden>
       <div class="sec-head">
         <h2>Dienstleistungen</h2>
       </div>
@@ -628,7 +606,7 @@
       </div>
     </section>
 
-    <section id="produkt" role="tabpanel" aria-labelledby="tab-horaria">
+    <section id="produkt" aria-labelledby="tile-horaria" hidden>
       <div class="sec-head">
         <h2>horaria — unsere eigene Plattform</h2>
       </div>
@@ -753,40 +731,21 @@
         });
       }
     });
-    // Angebot-Kacheln: schalten den Abschnitt darunter um (Tabs)
+    // Angebot-Kacheln: Abschnitt einblenden, bei erneutem Klick wieder ausblenden
     (function () {
-      var tabs = Array.prototype.slice.call(document.querySelectorAll('.offer-tile[role="tab"]'));
-      if (!tabs.length) return;
-      var panels = tabs.map(function (tab) {
-        return document.getElementById(tab.getAttribute('aria-controls'));
+      var tiles = Array.prototype.slice.call(document.querySelectorAll('.offer-tile'));
+      if (!tiles.length) return;
+      var panels = tiles.map(function (tile) {
+        return document.getElementById(tile.getAttribute('aria-controls'));
       });
 
-      function selectPanel(id) {
-        tabs.forEach(function (tab, i) {
-          var active = tab.getAttribute('aria-controls') === id;
-          tab.setAttribute('aria-selected', active ? 'true' : 'false');
-          tab.tabIndex = active ? 0 : -1;
+      function setOpen(id) {
+        tiles.forEach(function (tile, i) {
+          var active = id !== null && tile.getAttribute('aria-controls') === id;
+          tile.setAttribute('aria-expanded', active ? 'true' : 'false');
           if (panels[i]) panels[i].hidden = !active;
         });
       }
-
-      tabs.forEach(function (tab, i) {
-        tab.addEventListener('click', function () {
-          selectPanel(tab.getAttribute('aria-controls'));
-        });
-        tab.addEventListener('keydown', function (e) {
-          var next = null;
-          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
-          else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
-          else if (e.key === 'Home') next = tabs[0];
-          else if (e.key === 'End') next = tabs[tabs.length - 1];
-          if (next) {
-            e.preventDefault();
-            next.focus();
-            selectPanel(next.getAttribute('aria-controls'));
-          }
-        });
-      });
 
       function panelForHash(hash) {
         if (hash === '#dienstleistungen') return 'dienstleistungen';
@@ -794,16 +753,32 @@
         return null;
       }
 
-      // Startzustand (ohne JS bleiben beide Abschnitte sichtbar)
-      selectPanel(panelForHash(location.hash) || 'dienstleistungen');
+      tiles.forEach(function (tile) {
+        tile.addEventListener('click', function () {
+          var id = tile.getAttribute('aria-controls');
+          var isOpen = tile.getAttribute('aria-expanded') === 'true';
+          setOpen(isOpen ? null : id);
+          if (isOpen && location.hash === '#' + id) {
+            history.replaceState(null, '', location.pathname + location.search);
+          }
+        });
+      });
 
-      // Nav- und Footer-Links auf Abschnitte schalten erst das Panel frei und scrollen dann
+      // Standardmässig ist nichts ausgewählt — nur direkte Hash-Links klappen den Abschnitt aus
+      var startId = panelForHash(location.hash);
+      if (startId) {
+        setOpen(startId);
+        var startPanel = document.getElementById(startId);
+        if (startPanel) startPanel.scrollIntoView({ block: 'start' });
+      }
+
+      // Nav- und Footer-Links klappen den passenden Abschnitt aus und scrollen hin
       document.querySelectorAll('a[href="#dienstleistungen"], a[href="#produkt"]').forEach(function (link) {
         link.addEventListener('click', function (e) {
           e.preventDefault();
           var hash = link.getAttribute('href');
           var id = panelForHash(hash);
-          selectPanel(id);
+          setOpen(id);
           var target = document.getElementById(id);
           if (target) {
             var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -815,7 +790,8 @@
 
       window.addEventListener('hashchange', function () {
         var id = panelForHash(location.hash);
-        if (id) selectPanel(id);
+        if (id) setOpen(id);
+        else if (!location.hash) setOpen(null);
       });
     })();
     // Kontakt-Popup: öffnet für alle #kontakt-Links (Navigation, Menü, Footer, Unterseiten)
