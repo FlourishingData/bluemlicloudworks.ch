@@ -33,10 +33,36 @@
     -webkit-font-smoothing: antialiased;
     display: flex; flex-direction: column;
     min-height: 100vh; min-height: 100svh;
+    position: relative;
   }
+  /* ---------- Dezenter, langsam bewegter Hero-Hintergrund (reines CSS, ohne JS) ---------- */
+  .hero-backdrop {
+    position: absolute; top: 0; left: 0; right: 0; height: 100vh; height: 100svh;
+    min-height: 660px; overflow: hidden; pointer-events: none; z-index: 0;
+  }
+  .hero-backdrop-layer {
+    position: absolute; inset: -4%;
+    background-repeat: no-repeat; background-position: center; background-size: cover;
+    will-change: transform;
+  }
+  .hero-backdrop-a { animation: heroDriftA 46s ease-in-out infinite alternate; }
+  .hero-backdrop-b { animation: heroDriftB 62s ease-in-out infinite alternate; }
+  @keyframes heroDriftA {
+    from { transform: translate3d(-14px, -8px, 0) scale(1); }
+    to { transform: translate3d(16px, 10px, 0) scale(1.04); }
+  }
+  @keyframes heroDriftB {
+    from { transform: translate3d(12px, 8px, 0) scale(1.03); }
+    to { transform: translate3d(-14px, -10px, 0) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-backdrop-layer { animation: none; will-change: auto; }
+  }
+  .notice { position: relative; z-index: 2; }
   .wrap {
     width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px;
     flex: 1 0 auto; display: flex; flex-direction: column;
+    position: relative; z-index: 1;
   }
 
   /* ---------- Aufbau-Hinweis ---------- */
@@ -188,14 +214,25 @@
 
   .offer-tile {
     appearance: none; width: 100%; text-align: left; cursor: pointer;
+    position: relative; overflow: hidden;
     display: flex; align-items: center; justify-content: space-between; gap: 24px;
     background-color: #faf7f1; color: var(--ink);
-    background-size: 86% auto; background-position: right 8px center; background-repeat: no-repeat;
     border: 1.5px solid var(--line); border-radius: 20px;
     padding: 38px 36px; min-height: 205px;
     font: inherit;
     transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
   }
+  .offer-tile::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image: var(--tile-bg);
+    background-size: 86% auto; background-position: right 8px center; background-repeat: no-repeat;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .offer-tile::after {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(250,247,241,0.98) 0%, rgba(250,247,241,0.94) 44%, rgba(250,247,241,0.62) 56%, rgba(250,247,241,0) 78%);
+  }
+  .offer-tile:hover::before { transform: scale(1.035); }
   .offer-tile:hover {
     border-color: #aebbf0;
     box-shadow: 0 14px 34px rgba(28, 26, 23, 0.09);
@@ -209,7 +246,7 @@
     border-color: var(--blue);
     box-shadow: 0 0 0 1.5px var(--blue), 0 18px 40px rgba(43, 74, 203, 0.14);
   }
-  .offer-tile-body { display: flex; flex-direction: column; gap: 10px; max-width: 58%; }
+  .offer-tile-body { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; max-width: 58%; }
   .offer-tile-title {
     display: block; font-size: 1.75rem; font-weight: 700;
     letter-spacing: -0.02em; line-height: 1.15; color: var(--ink);
@@ -218,6 +255,7 @@
     display: block; font-size: 1rem; line-height: 1.55; color: var(--ink-soft);
   }
   .offer-tile-chevron {
+    position: relative; z-index: 1;
     flex: none; width: 38px; height: 38px; border-radius: 50%;
     background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(226, 220, 207, 0.9);
     color: var(--ink-soft);
@@ -228,8 +266,8 @@
     transform: rotate(180deg); color: var(--blue);
   }
   @media (prefers-reduced-motion: reduce) {
-    .offer-tile, .offer-tile-chevron { transition: none; }
-    .offer-tile:hover { transform: none; }
+    .offer-tile, .offer-tile-chevron, .offer-tile::before { transition: none; }
+    .offer-tile:hover, .offer-tile:hover::before { transform: none; }
   }
 
   @media (max-width: 900px) {
@@ -238,8 +276,8 @@
       row-gap: 32px; padding: 44px 0 56px;
     }
     .hero-tiles { gap: 14px; }
-    .offer-tile {
-      padding: 24px 22px; min-height: 158px;
+    .offer-tile { padding: 24px 22px; min-height: 158px; }
+    .offer-tile::before {
       background-size: 74% auto; background-position: right 4px bottom 8px;
     }
     .offer-tile-body { max-width: 64%; }
@@ -389,6 +427,10 @@
 </style>
 </head>
 <body>
+  <div class="hero-backdrop" aria-hidden="true">
+    <div class="hero-backdrop-layer hero-backdrop-a" style="background-image: url('assets/hero-waves-a.svg');"></div>
+    <div class="hero-backdrop-layer hero-backdrop-b" style="background-image: url('assets/hero-waves-b.svg');"></div>
+  </div>
   <div class="notice">Diese Website befindet sich im Aufbau — Inhalte werden laufend ergänzt.</div>
 
   <header>
@@ -466,7 +508,7 @@
       <div class="hero-tiles" aria-label="Angebot wählen">
         <button class="offer-tile" type="button" id="tile-dienstleistungen"
                 aria-controls="dienstleistungen" aria-expanded="false"
-                style="background-image: linear-gradient(90deg, rgba(250,247,241,0.98) 0%, rgba(250,247,241,0.94) 44%, rgba(250,247,241,0.62) 56%, rgba(250,247,241,0) 78%), url('assets/kachel-dienstleistungen.webp');">
+                style="--tile-bg: url('assets/kachel-dienstleistungen.webp');">
           <span class="offer-tile-body">
             <span class="offer-tile-title">Dienstleistungen</span>
             <span class="offer-tile-text">KI-native Prozesse · KI-Integration · Datenarchitektur</span>
@@ -478,7 +520,7 @@
 
         <button class="offer-tile" type="button" id="tile-horaria"
                 aria-controls="produkt" aria-expanded="false"
-                style="background-image: linear-gradient(90deg, rgba(250,247,241,0.98) 0%, rgba(250,247,241,0.94) 44%, rgba(250,247,241,0.62) 56%, rgba(250,247,241,0) 78%), url('assets/kachel-horaria.webp');">
+                style="--tile-bg: url('assets/kachel-horaria.webp');">
           <span class="offer-tile-body">
             <span class="offer-tile-title">horaria</span>
             <span class="offer-tile-text">Fahrplanplanung · Umläufe · Dienstplanung</span>
