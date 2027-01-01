@@ -344,9 +344,59 @@
   }
 
   /* ---------- Footer / Kontakt-Anker ---------- */
-  footer { border-top: 1px solid var(--line); padding: 56px 0 42px; scroll-margin-top: 90px; }
+  footer { border-top: 1px solid var(--line); padding: 56px 0 42px; }
   footer a { text-decoration: none; }
   .footer-col a[href^="mailto"] { color: var(--blue); }
+
+  /* ---------- Kontakt-Popup ---------- */
+  dialog.kontakt-dialog {
+    width: min(480px, calc(100vw - 32px));
+    margin: auto;
+    padding: 0; border: none; background: transparent;
+    color: var(--ink); overflow: visible;
+  }
+  dialog.kontakt-dialog::backdrop {
+    background: rgba(28, 26, 23, 0.42);
+    backdrop-filter: blur(3px);
+  }
+  .kontakt-box {
+    position: relative; background: #fff;
+    border: 1px solid var(--line); border-radius: 20px;
+    padding: 34px 34px 30px;
+    box-shadow: 0 28px 70px rgba(28, 26, 23, 0.22);
+  }
+  .kontakt-close {
+    position: absolute; top: 16px; right: 16px;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--paper);
+    color: var(--ink-soft); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .kontakt-close:hover { background: var(--paper-soft); color: var(--ink); }
+  .kontakt-close:focus-visible { outline: 3px solid rgba(43, 74, 203, 0.3); outline-offset: 2px; }
+  .kontakt-box .kicker { margin-bottom: 10px; font-size: 0.74rem; }
+  .kontakt-box h2 { font-size: 1.85rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .kontakt-lead { color: var(--ink-soft); font-size: 0.98rem; margin-bottom: 22px; max-width: 40ch; }
+  .kontakt-list { border-top: 1px solid var(--line); margin-bottom: 26px; }
+  .kontakt-row {
+    display: grid; grid-template-columns: 96px 1fr; gap: 12px;
+    align-items: baseline; padding: 13px 0;
+    border-bottom: 1px solid var(--line); font-size: 0.96rem;
+  }
+  .kontakt-row dt { color: var(--ink-faint); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  .kontakt-row dd { color: var(--ink); overflow-wrap: anywhere; }
+  .kontakt-row dd a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  .kontakt-row dd a:hover { text-decoration: underline; }
+  .kontakt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .kontakt-actions .btn { cursor: pointer; }
+  .kontakt-more { color: var(--ink-soft); font-size: 0.92rem; text-decoration: none; }
+  .kontakt-more:hover { color: var(--blue); }
+  body.modal-open { overflow: hidden; }
+  @media (max-width: 520px) {
+    .kontakt-box { padding: 28px 24px 24px; }
+    .kontakt-row { grid-template-columns: 1fr; gap: 3px; }
+    .kontakt-row dt { font-size: 0.72rem; }
+  }
   .footer-grid {
     display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr;
     gap: 36px; margin-bottom: 44px;
@@ -650,6 +700,38 @@
     </footer>
 
   </div>
+
+  <dialog class="kontakt-dialog" id="kontakt-dialog" aria-labelledby="kontakt-dialog-title">
+    <div class="kontakt-box">
+      <button type="button" class="kontakt-close" id="kontakt-close" aria-label="Kontakt-Popup schliessen">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+      </button>
+      <div class="kicker">Direkter Draht</div>
+      <h2 id="kontakt-dialog-title">Kontakt</h2>
+      <p class="kontakt-lead">
+        Sie sprechen direkt mit Raphael Blümli — ohne Umwege über Vertrieb oder Projektmanagement.
+      </p>
+      <dl class="kontakt-list">
+        <div class="kontakt-row">
+          <dt>E-Mail</dt>
+          <dd><a href="mailto:info@bluemlicloudworks.ch">info@bluemlicloudworks.ch</a></dd>
+        </div>
+        <div class="kontakt-row">
+          <dt>Produkt</dt>
+          <dd><a href="https://horaria.ch">horaria.ch</a></dd>
+        </div>
+        <div class="kontakt-row">
+          <dt>Standort</dt>
+          <dd>Schweiz</dd>
+        </div>
+      </dl>
+      <div class="kontakt-actions">
+        <a class="btn btn-primary" href="mailto:info@bluemlicloudworks.ch">E-Mail schreiben</a>
+        <a class="kontakt-more" href="ueber.html">Mehr über uns →</a>
+      </div>
+    </div>
+  </dialog>
+
   <script>
     // Hamburger-Menü: nach Klick auf einen Link schliessen
     document.querySelectorAll('.menu-panel a').forEach(function (a) {
@@ -735,6 +817,53 @@
         var id = panelForHash(location.hash);
         if (id) selectPanel(id);
       });
+    })();
+    // Kontakt-Popup: öffnet für alle #kontakt-Links (Navigation, Menü, Footer, Unterseiten)
+    (function () {
+      var dialog = document.getElementById('kontakt-dialog');
+      var closeBtn = document.getElementById('kontakt-close');
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+
+      function openDialog() {
+        if (dialog.open) return;
+        document.body.classList.add('modal-open');
+        dialog.showModal();
+      }
+      function closeDialog() {
+        if (dialog.open) dialog.close();
+      }
+
+      document.querySelectorAll('a[href="#kontakt"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          var menu = link.closest('details');
+          if (menu) menu.removeAttribute('open');
+          var header = document.querySelector('header');
+          if (header) header.classList.remove('head-hidden');
+          openDialog();
+        });
+      });
+
+      closeBtn.addEventListener('click', closeDialog);
+      dialog.addEventListener('click', function (e) {
+        var r = dialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+          closeDialog();
+        }
+      });
+      dialog.addEventListener('close', function () {
+        document.body.classList.remove('modal-open');
+      });
+
+      // Aufrufe von Unterseiten mit /#kontakt direkt als Popup zeigen
+      function handleContactHash() {
+        if (location.hash === '#kontakt') {
+          history.replaceState(null, '', location.pathname + location.search);
+          openDialog();
+        }
+      }
+      handleContactHash();
+      window.addEventListener('hashchange', handleContactHash);
     })();
     // Header: beim Runterscrollen ausblenden, beim Hochscrollen wieder einblenden
     (function () {
