@@ -31,8 +31,13 @@
     color: var(--ink);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    display: flex; flex-direction: column;
+    min-height: 100vh; min-height: 100svh;
   }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .wrap {
+    width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px;
+    flex: 1 0 auto; display: flex; flex-direction: column;
+  }
 
   /* ---------- Aufbau-Hinweis ---------- */
   .notice {
@@ -161,7 +166,8 @@
     grid-template-columns: 1.12fr 1fr;
     column-gap: 64px;
     align-items: center;
-    padding: 88px 0 96px;
+    padding: 64px 0 72px;
+    flex: 1 0 auto;
   }
   .hero-tiles {
     display: flex; flex-direction: column; gap: 20px;
@@ -314,10 +320,16 @@
     color: var(--amber); font-weight: 700; font-size: 1.2rem;
   }
 
-  /* ---------- Footer / Kontakt-Anker ---------- */
-  footer { border-top: 1px solid var(--line); padding: 56px 0 42px; }
-  footer a { text-decoration: none; }
-  .footer-col a[href^="mailto"] { color: var(--blue); }
+  /* ---------- Kompakter Ein-Zeilen-Footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 18px 0 20px; }
+  .footer-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px 28px;
+    color: var(--ink-faint); font-size: 0.85rem;
+  }
+  .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; }
+  .footer-links a { color: var(--ink-soft); text-decoration: none; }
+  .footer-links a:hover { color: var(--blue); }
 
   /* ---------- Kontakt-Popup ---------- */
   dialog.kontakt-dialog {
@@ -368,30 +380,7 @@
     .kontakt-row { grid-template-columns: 1fr; gap: 3px; }
     .kontakt-row dt { font-size: 0.72rem; }
   }
-  .footer-grid {
-    display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr;
-    gap: 36px; margin-bottom: 44px;
-  }
-  @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
-  @media (max-width: 460px) { .footer-grid { grid-template-columns: 1fr; } }
-  .footer-brand p { color: var(--ink-faint); font-size: 0.9rem; margin-top: 16px; max-width: 30ch; }
-  .footer-col h4 {
-    font-size: 0.76rem; text-transform: uppercase; letter-spacing: 1.6px;
-    color: var(--ink-faint); font-weight: 700; margin-bottom: 16px;
-  }
-  .footer-col a, .footer-col span {
-    display: block; color: var(--ink-soft); text-decoration: none;
-    font-size: 0.92rem; margin-bottom: 9px;
-  }
-  .footer-col a:hover { color: var(--blue); }
-  .footer-legal {
-    border-top: 1px solid var(--line); padding-top: 26px;
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-    color: var(--ink-faint); font-size: 0.84rem;
-  }
-  .footer-legal a { color: var(--ink-faint); text-decoration: none; }
-  .footer-legal a:hover { color: var(--blue); }
-  .footer-legal b { font-weight: 600; }
+  .footer-links a[href^="mailto"] { color: var(--blue); }
 </style>
 </head>
 <body>
@@ -601,41 +590,16 @@
       </div>
     </section>
 
-    <footer id="kontakt">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="/">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="2.6" fill="#f59e0b"/>
-              <ellipse cx="12" cy="5.4" rx="2.4" ry="3.4" fill="#2b4acb"/>
-              <ellipse cx="12" cy="18.6" rx="2.4" ry="3.4" fill="#2b4acb"/>
-              <ellipse cx="5.4" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
-              <ellipse cx="18.6" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
-            </svg>
-            <span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span>
-          </a>
-          <p>KI-Beratung und Datenarchitektur aus der Schweiz. Macher von horaria.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Angebot</h4>
-          <a href="#dienstleistungen">Dienstleistungen</a>
-          <a href="werkstatt.html">Werkstatt</a>
-          <a href="https://horaria.ch">horaria.ch</a>
-        </div>
-        <div class="footer-col">
-          <h4>Firma</h4>
-          <a href="ueber.html">Über</a>
-          <a href="#kontakt">Kontakt</a>
-        </div>
-        <div class="footer-col">
-          <h4>Kontakt</h4>
+    <footer>
+      <div class="footer-bar">
+        <span>© <span data-current-year>2027</span> bluemli cloudworks · Schweiz</span>
+        <nav class="footer-links" aria-label="Footer-Navigation">
           <a href="mailto:info@bluemlicloudworks.ch">info@bluemlicloudworks.ch</a>
-          <span>Schweiz</span>
-        </div>
-      </div>
-      <div class="footer-legal">
-        <span>© <span data-current-year>2027</span> bluemli cloudworks · Alle Rechte vorbehalten</span>
-        <span><a href="impressum.html">Impressum</a></span>
+          <a href="werkstatt.html">Werkstatt</a>
+          <a href="ueber.html">Über</a>
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+        </nav>
       </div>
     </footer>
 
