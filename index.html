@@ -61,7 +61,7 @@
   .notice { position: relative; z-index: 2; }
   .wrap {
     width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px;
-    flex: 1 0 auto; display: flex; flex-direction: column;
+    flex: 0 0 auto; display: flex; flex-direction: column;
     position: relative; z-index: 1;
   }
 
@@ -193,7 +193,8 @@
     column-gap: 64px;
     align-items: center;
     padding: 64px 0 72px;
-    flex: 1 0 auto;
+    flex: none;
+    min-height: calc(100vh - 106px); min-height: calc(100svh - 106px);
   }
   .hero-tiles {
     display: flex; flex-direction: column; gap: 20px;
@@ -274,6 +275,7 @@
     .hero {
       grid-template-columns: 1fr;
       row-gap: 32px; padding: 44px 0 56px;
+      min-height: calc(100vh - 114px); min-height: calc(100svh - 114px);
     }
     .hero-tiles { gap: 14px; }
     .offer-tile { padding: 24px 22px; min-height: 158px; }
@@ -497,7 +499,6 @@
 
     <div class="hero">
       <div class="hero-text">
-        <div class="kicker">bluemli cloudworks · Schweiz</div>
         <h1>Wir machen <em>KI-Beratung</em>, Prozesse und Daten.</h1>
         <p>
           KI-Integration in bestehende Abläufe und die Datenarchitektur dahinter —
