@@ -249,6 +249,11 @@
     box-shadow: 0 0 0 1.5px var(--blue), 0 18px 40px rgba(43, 74, 203, 0.14);
   }
   .offer-tile-body { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; max-width: 58%; }
+  .offer-tile-logo {
+    display: block; height: 44px; width: auto; max-width: 100%;
+    object-fit: contain; object-position: left center;
+  }
+  .sec-brand-logo { display: block; height: 44px; width: auto; }
   .offer-tile-title {
     display: block; font-size: 1.75rem; font-weight: 700;
     letter-spacing: -0.02em; line-height: 1.15; color: var(--ink);
@@ -317,17 +322,17 @@
 
   /* ---------- Produkt ---------- */
   .product-card {
-    display: grid; grid-template-columns: 200px 1fr; gap: 40px;
+    display: block;
     background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 44px; align-items: center;
+    padding: 38px 42px;
   }
-  @media (max-width: 720px) { .product-card { grid-template-columns: 1fr; gap: 24px; padding: 28px; } }
+  @media (max-width: 720px) { .product-card { padding: 28px 24px; } }
   .product-logo {
     background: var(--paper-soft); border-radius: 10px;
     display: flex; align-items: center; justify-content: center; padding: 28px 18px;
   }
   .product-logo img { width: 100%; max-width: 150px; height: auto; }
-  .product-card h3 { font-size: 1.3rem; margin-bottom: 6px; }
+  .product-card h3 { font-size: 1.5rem; letter-spacing: -0.015em; margin-bottom: 10px; }
   .product-tag {
     display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 1px;
     text-transform: uppercase; color: var(--blue-deep);
@@ -661,7 +666,7 @@
                 aria-controls="produkt" aria-expanded="false"
                 style="--tile-bg: url('assets/kachel-horaria.webp');">
           <span class="offer-tile-body">
-            <span class="offer-tile-title">horaria</span>
+            <img class="offer-tile-logo" src="assets/horaria-logo.svg" alt="horaria" width="128" height="44">
             <span class="offer-tile-text">Fahrplanplanung · Umläufe · Dienstplanung</span>
           </span>
           <span class="offer-tile-chevron" aria-hidden="true">
@@ -727,7 +732,7 @@
 
     <section id="produkt" aria-labelledby="tile-horaria" hidden>
       <div class="sec-head">
-        <h2>horaria — unsere eigene Plattform</h2>
+        <img class="sec-brand-logo" src="assets/horaria-logo.svg" alt="horaria — Logo" width="128" height="44">
         <button type="button" class="panel-close" data-close-panel aria-label="Abschnitt horaria zuklappen">
           Zuklappen
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg>
@@ -739,12 +744,9 @@
         Wissen im öffentlichen Verkehr.
       </p>
       <div class="product-card">
-        <div class="product-logo">
-          <img src="assets/horaria-logo.svg" alt="horaria — Logo" width="150">
-        </div>
         <div>
           <span class="product-tag">In Entwicklung</span>
-          <h3>horaria — die Planungsplattform für den öffentlichen Verkehr</h3>
+          <h3>Die Planungsplattform für den öffentlichen Verkehr</h3>
           <p>
             horaria deckt die Planungskette öffentlicher Verkehrsangebote ab:
             vom Fahrplan über Fahrzeugumläufe bis zur Dienstplanung — im Browser,
