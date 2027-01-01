@@ -12,21 +12,146 @@
   <script type="module" crossorigin src="./assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="./assets/werkstatt-XHMl6b5_.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/werkstatt-79E9OMkH.css">
+<style>
+  /* ---------- Einheitlicher Header mit Dienstleistungen-Dropdown ---------- */
+  body > header, header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; padding: 20px 32px; border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 50; background: var(--paper);
+    transition: transform 0.32s ease;
+  }
+  body > header.head-hidden, header.head-hidden { transform: translateY(-110%); }
+  .header-left { display: flex; align-items: center; gap: 40px; min-width: 0; }
+  header .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
+  header .brand-name { font-size: 1.32rem; letter-spacing: 0.2px; white-space: nowrap; }
+  header .brand-name b { font-weight: 700; }
+  header .brand-name span { font-weight: 400; color: var(--ink-soft); }
+  .header-right { display: flex; align-items: center; gap: 24px; }
+  .nav-desktop { display: flex; align-items: center; gap: 28px; }
+  .nav-desktop a, .nav-dd-trigger {
+    color: var(--ink-soft); text-decoration: none;
+    font-size: 0.92rem; white-space: nowrap;
+  }
+  .nav-desktop a:hover, .nav-dd-trigger:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue); color: #fff !important;
+    border: 1px solid var(--blue); border-radius: 8px;
+    padding: 9px 18px; font-weight: 600; line-height: 1.4;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .nav-cta:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+  .nav-cta:focus-visible { outline: 3px solid rgba(43, 74, 203, 0.25); outline-offset: 3px; }
+
+  .nav-dd { position: relative; }
+  .nav-dd-trigger { display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; }
+  .nav-dd .dd-chevron { transition: transform 0.2s ease; }
+  .nav-dd:hover .dd-chevron, .nav-dd:focus-within .dd-chevron { transform: rotate(180deg); }
+  .nav-dd-panel {
+    position: absolute; left: -16px; top: calc(100% + 4px); min-width: 268px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(28, 26, 23, 0.13); padding: 8px; z-index: 60;
+    opacity: 0; visibility: hidden; transform: translateY(-5px);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+  }
+  .nav-dd-panel::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px;
+  }
+  .nav-dd:hover .nav-dd-panel, .nav-dd:focus-within .nav-dd-panel {
+    opacity: 1; visibility: visible; transform: translateY(0);
+  }
+  .nav-dd-panel a {
+    display: block; padding: 10px 13px; border-radius: 8px;
+    color: var(--ink); text-decoration: none; font-size: 0.94rem;
+  }
+  .nav-dd-panel a:hover, .nav-dd-panel a:focus-visible { background: var(--paper-soft); color: var(--blue); }
+  .nav-dd-panel a.dd-all {
+    margin-top: 5px; padding-top: 11px;
+    border-top: 1px solid var(--line); border-radius: 0 0 8px 8px;
+    color: var(--blue); font-weight: 600;
+  }
+
+  .lang-menu { position: relative; display: block; }
+  .lang-menu summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px;
+    color: var(--ink-soft); font-size: 0.92rem; padding: 8px 6px; border-radius: 8px; white-space: nowrap;
+  }
+  .lang-menu summary::-webkit-details-marker { display: none; }
+  .lang-menu summary:hover, .lang-menu[open] summary { color: var(--blue); }
+  .lang-menu[open] .chevron { transform: rotate(180deg); }
+  .lang-panel {
+    position: absolute; right: 0; top: calc(100% + 10px); min-width: 210px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(28, 26, 23, 0.12); padding: 8px; z-index: 60;
+  }
+  .lang-panel span { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-radius: 8px; font-size: 0.98rem; }
+  .lang-current { color: var(--ink); font-weight: 600; background: var(--paper-soft); }
+  .lang-soon { color: var(--ink-faint); }
+  .lang-soon small { font-size: 0.78rem; }
+
+  .menu { display: none; position: relative; }
+  .menu summary { list-style: none; cursor: pointer; padding: 6px; color: var(--ink); border-radius: 8px; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu summary:hover, .menu[open] summary { background: var(--paper-soft); }
+  .menu-panel {
+    position: absolute; right: 0; top: calc(100% + 10px); min-width: 248px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(28, 26, 23, 0.12); padding: 10px; z-index: 50;
+  }
+  .menu-panel a { display: block; padding: 10px 14px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 0.98rem; }
+  .menu-panel a:hover { background: var(--paper-soft); }
+  .menu-panel a.menu-sub { padding: 7px 14px 7px 26px; font-size: 0.88rem; color: var(--ink-soft); }
+  .menu-sep { height: 1px; background: var(--line); margin: 8px 4px; }
+  .menu-lang-label { display: block; padding: 6px 14px 2px; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+  .menu-lang-current { display: block; padding: 11px 14px; border-radius: 8px; color: var(--ink); font-weight: 600; font-size: 0.98rem; }
+  .menu-lang-soon { display: block; padding: 11px 14px; border-radius: 8px; color: var(--ink-faint); font-size: 0.98rem; }
+
+  @media (max-width: 960px) {
+    body > header, header { padding: 14px 20px; gap: 16px; }
+    .header-left { gap: 20px; }
+    .nav-desktop, .lang-menu { display: none !important; }
+    .menu { display: block !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body > header, header, .nav-dd-panel, .nav-dd .dd-chevron { transition: none; }
+  }
+
+</style>
 </head>
 <body>
   <header>
-    <a class="brand" href="/" aria-label="bluemli cloudworks — Startseite">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="2.6" fill="#f59e0b"/>
-        <ellipse cx="12" cy="5.4" rx="2.4" ry="3.4" fill="#2b4acb"/>
-        <ellipse cx="12" cy="18.6" rx="2.4" ry="3.4" fill="#2b4acb"/>
-        <ellipse cx="5.4" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
-        <ellipse cx="18.6" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
-      </svg>
-      <span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span>
-    </a>
+    <div class="header-left">
+      <a class="brand" href="/" aria-label="bluemli cloudworks — Startseite">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="2.6" fill="#f59e0b"/>
+          <ellipse cx="12" cy="5.4" rx="2.4" ry="3.4" fill="#2b4acb"/>
+          <ellipse cx="12" cy="18.6" rx="2.4" ry="3.4" fill="#2b4acb"/>
+          <ellipse cx="5.4" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+          <ellipse cx="18.6" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+        </svg>
+        <span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span>
+      </a>
+      <nav class="nav-desktop" aria-label="Hauptnavigation">
+        <div class="nav-dd">
+          <a class="nav-dd-trigger" href="/#dienstleistungen" aria-haspopup="true" aria-expanded="false">
+            Dienstleistungen
+            <svg class="dd-chevron" width="11" height="11" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+          </a>
+          <div class="nav-dd-panel">
+            <a href="/dienstleistungen/ki-native-prozesse.html">KI-native Geschäftsprozesse</a>
+            <a href="/dienstleistungen/ki-integration.html">KI-Integration</a>
+            <a href="/dienstleistungen/datenarchitektur.html">Datenarchitektur</a>
+            <a class="dd-all" href="/#dienstleistungen">Alle Dienstleistungen →</a>
+          </div>
+        </div>
+        <a href="/werkstatt.html">Werkstatt</a>
+        <a href="/#produkt">horaria</a>
+        <a href="/ueber.html">Über</a>
+      </nav>
+    </div>
     <div class="header-right">
-      <a class="back-link" href="/">← Zurück zur Startseite</a>
+      <nav class="nav-desktop" aria-label="Schnellzugriff">
+        <a href="/#kontakt" class="nav-cta">Kontakt</a>
+      </nav>
       <details class="lang-menu">
         <summary aria-label="Sprache wählen" aria-haspopup="true">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 5.7 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.7-4-9s1.5-6.4 4-9z"/></svg>
@@ -36,6 +161,25 @@
         <div class="lang-panel">
           <span class="lang-current">Deutsch <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8"/></svg></span>
           <span class="lang-soon">English <small>bald verfügbar</small></span>
+        </div>
+      </details>
+      <details class="menu">
+        <summary aria-label="Menü öffnen">
+          <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 3.5h13M1.5 8h13M1.5 12.5h13"/></svg>
+        </summary>
+        <div class="menu-panel">
+          <a href="/#dienstleistungen">Dienstleistungen</a>
+          <a class="menu-sub" href="/dienstleistungen/ki-native-prozesse.html">KI-native Geschäftsprozesse</a>
+          <a class="menu-sub" href="/dienstleistungen/ki-integration.html">KI-Integration</a>
+          <a class="menu-sub" href="/dienstleistungen/datenarchitektur.html">Datenarchitektur</a>
+          <a href="/werkstatt.html">Werkstatt</a>
+          <a href="/#produkt">horaria</a>
+          <a href="/ueber.html">Über</a>
+          <a href="/#kontakt">Kontakt</a>
+          <div class="menu-sep"></div>
+          <span class="menu-lang-label">Sprache</span>
+          <span class="menu-lang-current">Deutsch</span>
+          <span class="menu-lang-soon">English · bald verfügbar</span>
         </div>
       </details>
     </div>
@@ -125,6 +269,49 @@
     document.querySelectorAll('[data-current-year]').forEach(function (el) {
       el.textContent = new Date().getFullYear();
     });
+  </script>
+  <script>
+    (function () {
+      if (window.__sharedNavInit) return;
+      window.__sharedNavInit = true;
+      document.querySelectorAll('.menu-panel a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          var d = a.closest('details');
+          if (d) d.removeAttribute('open');
+        });
+      });
+      document.querySelectorAll('.nav-dd').forEach(function (dd) {
+        var trigger = dd.querySelector('.nav-dd-trigger');
+        function setState(open) { if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        dd.addEventListener('mouseenter', function () { setState(true); });
+        dd.addEventListener('mouseleave', function () { setState(false); });
+        dd.addEventListener('focusin', function () { setState(true); });
+        dd.addEventListener('focusout', function () {
+          setTimeout(function () { setState(dd.contains(document.activeElement)); }, 0);
+        });
+      });
+      document.querySelectorAll('.nav-dd-trigger').forEach(function (t) {
+        t.addEventListener('click', function () {
+          setTimeout(function () { t.blur(); }, 0);
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('details[open]').forEach(function (d) { d.removeAttribute('open'); });
+          var active = document.activeElement;
+          if (active && active.closest && active.closest('.nav-dd')) active.blur();
+        }
+      });
+      document.addEventListener('click', function (e) {
+        document.querySelectorAll('details[open]').forEach(function (d) {
+          if (!d.contains(e.target)) d.removeAttribute('open');
+        });
+        var active = document.activeElement;
+        if (active && active.closest && active.closest('.nav-dd') && !active.closest('.nav-dd').contains(e.target)) {
+          active.blur();
+        }
+      });
+    })();
   </script>
 </body>
 </html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenarchitektur — bluemli cloudworks</title>
+<meta name="description" content="Datenarchitektur für KI von bluemli cloudworks: aktuelle, verlässliche Daten mit klaren Zusammenhängen und durchgängigen Zugriffsrechten.">
+<meta name="theme-color" content="#faf7f1">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="alternate" hreflang="de" href="https://bluemlicloudworks.ch/dienstleistungen/datenarchitektur.html">
+<link rel="alternate" hreflang="x-default" href="https://bluemlicloudworks.ch/dienstleistungen/datenarchitektur.html">
+<style>
+  :root {
+    --paper: #faf7f1; --paper-soft: #f3efe6; --ink: #1c1a17; --ink-soft: #57524a;
+    --ink-faint: #8b857a; --line: #e2dccf; --blue: #2b4acb; --blue-deep: #1e3591;
+    --amber: #f59e0b; --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+    background: var(--paper); color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased;
+    display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh;
+  }
+  a { color: var(--blue); }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 32px; flex: 1 0 auto; }
+  .crumb { padding: 28px 0 0; font-size: 0.88rem; color: var(--ink-faint); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .crumb a { color: var(--ink-soft); text-decoration: none; }
+  .crumb a:hover { color: var(--blue); }
+  .service-top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 36px 0 56px; }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 2px; color: var(--blue); margin-bottom: 16px; font-weight: 600; }
+  .kicker::before { content: ""; width: 24px; height: 1.5px; background: var(--blue); }
+  h1 { font-size: clamp(2.1rem, 4.2vw, 3.15rem); line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 20px; }
+  .lead { font-size: 1.12rem; color: var(--ink-soft); margin-bottom: 28px; max-width: 52ch; }
+  .hero-img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); background: var(--paper-soft); display: block; }
+  .btn { display: inline-block; padding: 11px 24px; border-radius: 9px; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+  .btn-primary { background: var(--blue); color: #fff; border: 1px solid var(--blue); }
+  .btn-primary:hover { background: var(--blue-deep); }
+  .btn-ghost { color: var(--blue); border: 1px solid var(--blue); margin-left: 10px; background: #fff; }
+  .btn-ghost:hover { background: #eef2ff; }
+  .detail-section { padding: 48px 0; border-top: 1px solid var(--line); }
+  .detail-section h2 { font-size: 1.65rem; letter-spacing: -0.015em; margin-bottom: 18px; }
+  .detail-section > p { color: var(--ink-soft); max-width: 68ch; margin-bottom: 14px; font-size: 1.03rem; }
+  .expect-box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 34px; margin-top: 24px; }
+  .expect-list { list-style: none; display: grid; gap: 14px; }
+  .expect-list li { position: relative; padding-left: 26px; color: var(--ink); font-size: 1.02rem; }
+  .expect-list li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--amber); font-weight: 700; }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 24px; counter-reset: step; }
+  .steps li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; }
+  .step-num { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 1.4px; color: var(--blue); margin-bottom: 10px; }
+  .steps h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .steps p { color: var(--ink-soft); font-size: 0.95rem; }
+  .occasion-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 28px; margin-top: 20px; list-style: none; }
+  .occasion-grid li { position: relative; padding-left: 20px; color: var(--ink-soft); font-size: 0.98rem; }
+  .occasion-grid li::before { content: ""; position: absolute; left: 0; top: 11px; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); opacity: 0.55; }
+  .cta-band { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 36px 38px; margin: 12px 0 56px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+  .cta-band h2 { font-size: 1.45rem; margin-bottom: 6px; }
+  .cta-band p { color: var(--ink-soft); margin: 0; max-width: 52ch; }
+  .related { padding: 0 0 64px; }
+  .related h2 { font-size: 1.2rem; margin-bottom: 16px; }
+  .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .related-card { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; text-decoration: none; color: var(--ink); font-weight: 600; }
+  .related-card:hover { border-color: var(--blue); color: var(--blue); }
+  footer { padding: 22px 0 24px; }
+  .footer-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 28px; color: var(--ink-faint); font-size: 0.85rem; }
+  .footer-links { display: flex; gap: 22px; }
+  .footer-links a { color: var(--ink-soft); text-decoration: none; }
+  .footer-links a:hover { color: var(--blue); }
+
+  dialog.kontakt-dialog { width: min(480px, calc(100vw - 32px)); margin: auto; padding: 0; border: none; background: transparent; color: var(--ink); overflow: visible; }
+  dialog.kontakt-dialog::backdrop { background: rgba(28, 26, 23, 0.42); backdrop-filter: blur(3px); }
+  .kontakt-box { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 34px 34px 30px; box-shadow: 0 28px 70px rgba(28, 26, 23, 0.22); }
+  .kontakt-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--ink-soft); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .kontakt-close:hover { background: var(--paper-soft); color: var(--ink); }
+  .kontakt-box .kicker { margin-bottom: 10px; font-size: 0.74rem; }
+  .kontakt-box h2 { font-size: 1.85rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .kontakt-lead { color: var(--ink-soft); font-size: 0.98rem; margin-bottom: 22px; max-width: 40ch; }
+  .kontakt-list { border-top: 1px solid var(--line); margin-bottom: 26px; }
+  .kontakt-row { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 0.96rem; }
+  .kontakt-row dt { color: var(--ink-faint); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  .kontakt-row dd { color: var(--ink); overflow-wrap: anywhere; margin: 0; }
+  .kontakt-row dd a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  .kontakt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .kontakt-more { color: var(--ink-soft); font-size: 0.92rem; text-decoration: none; }
+  body.modal-open { overflow: hidden; }
+  @media (max-width: 900px) {
+    .btn-ghost { margin-left: 0; margin-top: 6px; }
+    .service-top { grid-template-columns: 1fr; gap: 28px; padding-bottom: 40px; }
+    .steps, .occasion-grid, .related-grid { grid-template-columns: 1fr; }
+    .cta-band { padding: 28px 24px; }
+    .expect-box { padding: 24px 24px; }
+    .kontakt-row { grid-template-columns: 1fr; gap: 3px; }
+    .kontakt-box { padding: 28px 24px 24px; }
+  }
+
+</style>
+<style>
+  /* ---------- Einheitlicher Header mit Dienstleistungen-Dropdown ---------- */
+  body > header, header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; padding: 20px 32px; border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 50; background: var(--paper);
+    transition: transform 0.32s ease;
+  }
+  body > header.head-hidden, header.head-hidden { transform: translateY(-110%); }
+  .header-left { display: flex; align-items: center; gap: 40px; min-width: 0; }
+  header .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
+  header .brand-name { font-size: 1.32rem; letter-spacing: 0.2px; white-space: nowrap; }
+  header .brand-name b { font-weight: 700; }
+  header .brand-name span { font-weight: 400; color: var(--ink-soft); }
+  .header-right { display: flex; align-items: center; gap: 24px; }
+  .nav-desktop { display: flex; align-items: center; gap: 28px; }
+  .nav-desktop a, .nav-dd-trigger {
+    color: var(--ink-soft); text-decoration: none;
+    font-size: 0.92rem; white-space: nowrap;
+  }
+  .nav-desktop a:hover, .nav-dd-trigger:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue); color: #fff !important;
+    border: 1px solid var(--blue); border-radius: 8px;
+    padding: 9px 18px; font-weight: 600; line-height: 1.4;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .nav-cta:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+  .nav-cta:focus-visible { outline: 3px solid rgba(43, 74, 203, 0.25); outline-offset: 3px; }
+
+  .nav-dd { position: relative; }
+  .nav-dd-trigger { display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; }
+  .nav-dd .dd-chevron { transition: transform 0.2s ease; }
+  .nav-dd:hover .dd-chevron, .nav-dd:focus-within .dd-chevron { transform: rotate(180deg); }
+  .nav-dd-panel {
+    position: absolute; left: -16px; top: calc(100% + 4px); min-width: 268px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(28, 26, 23, 0.13); padding: 8px; z-index: 60;
+    opacity: 0; visibility: hidden; transform: translateY(-5px);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+  }
+  .nav-dd-panel::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px;
+  }
+  .nav-dd:hover .nav-dd-panel, .nav-dd:focus-within .nav-dd-panel {
+    opacity: 1; visibility: visible; transform: translateY(0);
+  }
+  .nav-dd-panel a {
+    display: block; padding: 10px 13px; border-radius: 8px;
+    color: var(--ink); text-decoration: none; font-size: 0.94rem;
+  }
+  .nav-dd-panel a:hover, .nav-dd-panel a:focus-visible { background: var(--paper-soft); color: var(--blue); }
+  .nav-dd-panel a.dd-all {
+    margin-top: 5px; padding-top: 11px;
+    border-top: 1px solid var(--line); border-radius: 0 0 8px 8px;
+    color: var(--blue); font-weight: 600;
+  }
+
+  .lang-menu { position: relative; display: block; }
+  .lang-menu summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px;
+    color: var(--ink-soft); font-size: 0.92rem; padding: 8px 6px; border-radius: 8px; white-space: nowrap;
+  }
+  .lang-menu summary::-webkit-details-marker { display: none; }
+  .lang-menu summary:hover, .lang-menu[open] summary { color: var(--blue); }
+  .lang-menu[open] .chevron { transform: rotate(180deg); }
+  .lang-panel {
+    position: absolute; right: 0; top: calc(100% + 10px); min-width: 210px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(28, 26, 23, 0.12); padding: 8px; z-index: 60;
+  }
+  .lang-panel span { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-radius: 8px; font-size: 0.98rem; }
+  .lang-current { color: var(--ink); font-weight: 600; background: var(--paper-soft); }
+  .lang-soon { color: var(--ink-faint); }
+  .lang-soon small { font-size: 0.78rem; }
+
+  .menu { display: none; position: relative; }
+  .menu summary { list-style: none; cursor: pointer; padding: 6px; color: var(--ink); border-radius: 8px; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu summary:hover, .menu[open] summary { background: var(--paper-soft); }
+  .menu-panel {
+    position: absolute; right: 0; top: calc(100% + 10px); min-width: 248px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(28, 26, 23, 0.12); padding: 10px; z-index: 50;
+  }
+  .menu-panel a { display: block; padding: 10px 14px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 0.98rem; }
+  .menu-panel a:hover { background: var(--paper-soft); }
+  .menu-panel a.menu-sub { padding: 7px 14px 7px 26px; font-size: 0.88rem; color: var(--ink-soft); }
+  .menu-sep { height: 1px; background: var(--line); margin: 8px 4px; }
+  .menu-lang-label { display: block; padding: 6px 14px 2px; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+  .menu-lang-current { display: block; padding: 11px 14px; border-radius: 8px; color: var(--ink); font-weight: 600; font-size: 0.98rem; }
+  .menu-lang-soon { display: block; padding: 11px 14px; border-radius: 8px; color: var(--ink-faint); font-size: 0.98rem; }
+
+  @media (max-width: 960px) {
+    body > header, header { padding: 14px 20px; gap: 16px; }
+    .header-left { gap: 20px; }
+    .nav-desktop, .lang-menu { display: none !important; }
+    .menu { display: block !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body > header, header, .nav-dd-panel, .nav-dd .dd-chevron { transition: none; }
+  }
+
+</style>
+</head>
+<body>
+    <header>
+    <div class="header-left">
+      <a class="brand" href="/" aria-label="bluemli cloudworks — Startseite">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="2.6" fill="#f59e0b"/>
+          <ellipse cx="12" cy="5.4" rx="2.4" ry="3.4" fill="#2b4acb"/>
+          <ellipse cx="12" cy="18.6" rx="2.4" ry="3.4" fill="#2b4acb"/>
+          <ellipse cx="5.4" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+          <ellipse cx="18.6" cy="12" rx="3.4" ry="2.4" fill="#2b4acb"/>
+        </svg>
+        <span class="brand-name"><b>bluemli</b> <span>cloudworks</span></span>
+      </a>
+      <nav class="nav-desktop" aria-label="Hauptnavigation">
+        <div class="nav-dd">
+          <a class="nav-dd-trigger" href="/#dienstleistungen" aria-haspopup="true" aria-expanded="false">
+            Dienstleistungen
+            <svg class="dd-chevron" width="11" height="11" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+          </a>
+          <div class="nav-dd-panel">
+            <a href="/dienstleistungen/ki-native-prozesse.html">KI-native Geschäftsprozesse</a>
+            <a href="/dienstleistungen/ki-integration.html">KI-Integration</a>
+            <a href="/dienstleistungen/datenarchitektur.html">Datenarchitektur</a>
+            <a class="dd-all" href="/#dienstleistungen">Alle Dienstleistungen →</a>
+          </div>
+        </div>
+        <a href="/werkstatt.html">Werkstatt</a>
+        <a href="/#produkt">horaria</a>
+        <a href="/ueber.html">Über</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <nav class="nav-desktop" aria-label="Schnellzugriff">
+        <a href="#kontakt" class="nav-cta">Kontakt</a>
+      </nav>
+      <details class="lang-menu">
+        <summary aria-label="Sprache wählen" aria-haspopup="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 5.7 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.7-4-9s1.5-6.4 4-9z"/></svg>
+          <span>DE</span>
+          <svg class="chevron" width="10" height="10" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+        </summary>
+        <div class="lang-panel">
+          <span class="lang-current">Deutsch <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8"/></svg></span>
+          <span class="lang-soon">English <small>bald verfügbar</small></span>
+        </div>
+      </details>
+      <details class="menu">
+        <summary aria-label="Menü öffnen">
+          <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 3.5h13M1.5 8h13M1.5 12.5h13"/></svg>
+        </summary>
+        <div class="menu-panel">
+          <a href="/#dienstleistungen">Dienstleistungen</a>
+          <a class="menu-sub" href="/dienstleistungen/ki-native-prozesse.html">KI-native Geschäftsprozesse</a>
+          <a class="menu-sub" href="/dienstleistungen/ki-integration.html">KI-Integration</a>
+          <a class="menu-sub" href="/dienstleistungen/datenarchitektur.html">Datenarchitektur</a>
+          <a href="/werkstatt.html">Werkstatt</a>
+          <a href="/#produkt">horaria</a>
+          <a href="/ueber.html">Über</a>
+          <a href="#kontakt">Kontakt</a>
+          <div class="menu-sep"></div>
+          <span class="menu-lang-label">Sprache</span>
+          <span class="menu-lang-current">Deutsch</span>
+          <span class="menu-lang-soon">English · bald verfügbar</span>
+        </div>
+      </details>
+    </div>
+  </header>
+  <div class="wrap">
+    <nav class="crumb" aria-label="Brotkrumen">
+      <a href="/">Startseite</a><span aria-hidden="true">/</span><a href="/#dienstleistungen">Dienstleistungen</a><span aria-hidden="true">/</span><span>Datenarchitektur</span>
+    </nav>
+
+    <main>
+      <div class="service-top">
+        <div>
+          <div class="kicker">Dienstleistung · bluemli cloudworks</div>
+          <h1>Datenarchitektur</h1>
+          <p class="lead">Wir schaffen die Datengrundlage, damit KI verlässliche und aktuelle Informationen findet — mit nachvollziehbaren Zusammenhängen und klaren Zugriffsrechten.</p>
+          <a class="btn btn-primary" href="#kontakt">Kontakt aufnehmen</a>
+          <a class="btn btn-ghost" href="/#dienstleistungen">Alle Dienstleistungen</a>
+        </div>
+        <img class="hero-img" src="../assets/dienstleistung-datenarchitektur.webp" alt="Mehrere Datenquellen werden über klare Datenflüsse strukturiert und mit kontrolliertem Zugriff bereitgestellt" width="1200" height="800">
+      </div>
+
+      <section class="detail-section" aria-labelledby="ziel-h2">
+        <h2 id="ziel-h2">Worum es geht</h2>
+        <p>Jede KI ist nur so gut wie die Informationen, auf die sie zugreift. Widersprüchliche Begriffe, veraltete Tabellen oder unklare Zuständigkeiten führen auch bei noch so guten Modellen zu fragwürdigen Ergebnissen. Wir schaffen eine verständliche, sauber strukturierte Datenbasis — mit gemeinsamen fachlichen Begriffen, verlässlichen Datenflüssen und Zugriffsrechten, die bis zur KI-Anwendung durchgängig gelten.</p>
+      </section>
+
+      <section class="detail-section" aria-labelledby="ergebnis-h2">
+        <h2 id="ergebnis-h2">Das bekommen Sie</h2>
+        <div class="expect-box">
+          <ul class="expect-list">
+          <li>Eine Datengrundlage, auf die sich die KI verlassen kann: aktuell, korrekt und in Zusammenhängen.</li>
+          <li>Zugriffsrechte, die stimmen — die KI sieht nur, was sie sehen darf.</li>
+          <li>Pipelines, die auch dann laufen, wenn niemand daran denkt.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="ablauf-h2">
+        <h2 id="ablauf-h2">So gehen wir vor</h2>
+        <ol class="steps">
+          <li><span class="step-num">01</span><h3>Datenquellen und Begriffe klären</h3><p>Wir erfassen, wo zentrale Informationen liegen und welche fachlichen Begriffe und Zusammenhänge dahinterstehen.</p></li>
+          <li><span class="step-num">02</span><h3>Zielbild und Datenmodelle schneiden</h3><p>Aus Quellen, Zusammenhängen und Nutzungsfällen entsteht ein nachvollziehbares Datenmodell mit klaren Verantwortlichkeiten.</p></li>
+          <li><span class="step-num">03</span><h3>Datenflüsse und Berechtigungen umsetzen</h3><p>Datenpipelines und Zugriffsrechte werden so gebaut, dass Informationen aktuell, konsistent und kontrolliert bereitstehen.</p></li>
+          <li><span class="step-num">04</span><h3>Verlässlichkeit langfristig sichern</h3><p>Dokumentation und klare Übergaben sorgen dafür, dass die Datengrundlage auch ohne laufende Betreuung verständlich bleibt.</p></li>
+        </ol>
+      </section>
+
+      <section class="detail-section" aria-labelledby="anlaesse-h2">
+        <h2 id="anlaesse-h2">Typische Anlässe</h2>
+        <ul class="occasion-grid">
+          <li>Dieselbe Kennzahl oder Kundeninformation wird in verschiedenen Systemen unterschiedlich ausgewiesen.</li>
+          <li>KI-Anwendungen liefern veraltete, widersprüchliche oder unvollständige Antworten aus Unternehmensdaten.</li>
+          <li>Informationen liegen in getrennten Silos und müssen manuell zusammengeführt werden.</li>
+          <li>Zugriffsrechte auf sensible Daten sind bis zur KI-Anwendung nicht sauber definiert.</li>
+        </ul>
+      </section>
+
+      <div class="cta-band">
+        <div>
+          <h2>Passt das zu Ihrem Anwendungsfall?</h2>
+          <p>Beschreiben Sie kurz, wo es in Ihrem Alltag hakt — wir schauen gemeinsam, ob und wie sich das lösen lässt.</p>
+        </div>
+        <a class="btn btn-primary" href="#kontakt">Unverbindlich sprechen</a>
+      </div>
+
+      <section class="related" aria-labelledby="weitere-h2">
+        <h2 id="weitere-h2">Weitere Dienstleistungen</h2>
+        <div class="related-grid">
+        <a class="related-card" href="/dienstleistungen/ki-native-prozesse.html"><span>KI-native Geschäftsprozesse</span><span aria-hidden="true">→</span></a>
+        <a class="related-card" href="/dienstleistungen/ki-integration.html"><span>KI-Integration</span><span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div style="width:100%;max-width:1120px;margin:0 auto;padding:0 32px;">
+    <footer>
+      <div class="footer-bar">
+        <span>© <span data-current-year>2027</span> bluemli cloudworks · Schweiz</span>
+        <nav class="footer-links" aria-label="Rechtliche Informationen">
+          <a href="/impressum.html">Impressum</a>
+          <a href="/datenschutz.html">Datenschutz</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+    <dialog class="kontakt-dialog" id="kontakt-dialog" aria-labelledby="kontakt-dialog-title">
+    <div class="kontakt-box">
+      <button type="button" class="kontakt-close" id="kontakt-close" aria-label="Kontakt-Popup schliessen">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+      </button>
+      <div class="kicker">Direkter Draht</div>
+      <h2 id="kontakt-dialog-title">Kontakt</h2>
+      <p class="kontakt-lead">Sie sprechen direkt mit Raphael Blümli — ohne Umwege über Vertrieb oder Projektmanagement.</p>
+      <dl class="kontakt-list">
+        <div class="kontakt-row"><dt>E-Mail</dt><dd><a href="mailto:info@bluemlicloudworks.ch">info@bluemlicloudworks.ch</a></dd></div>
+        <div class="kontakt-row"><dt>Produkt</dt><dd><a href="https://horaria.ch">horaria.ch</a></dd></div>
+        <div class="kontakt-row"><dt>Standort</dt><dd>Schweiz</dd></div>
+      </dl>
+      <div class="kontakt-actions">
+        <a class="btn btn-primary" href="mailto:info@bluemlicloudworks.ch">E-Mail schreiben</a>
+        <a class="kontakt-more" href="/ueber.html">Mehr über uns →</a>
+      </div>
+    </div>
+  </dialog>
+    <script>
+    (function () {
+      var dialog = document.getElementById('kontakt-dialog');
+      var closeBtn = document.getElementById('kontakt-close');
+      function openDialog() {
+        if (!dialog || dialog.open) return;
+        var menu = document.querySelector('.menu[open]');
+        if (menu) menu.removeAttribute('open');
+        document.body.classList.add('modal-open');
+        dialog.showModal();
+      }
+      document.querySelectorAll('a[href="#kontakt"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          openDialog();
+        });
+      });
+      if (dialog) {
+        closeBtn.addEventListener('click', function () { dialog.close(); });
+        dialog.addEventListener('click', function (e) {
+          var r = dialog.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+        });
+        dialog.addEventListener('close', function () { document.body.classList.remove('modal-open'); });
+      }
+      document.querySelectorAll('[data-current-year]').forEach(function (el) {
+        el.textContent = new Date().getFullYear();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      if (window.__sharedNavInit) return;
+      window.__sharedNavInit = true;
+      document.querySelectorAll('.menu-panel a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          var d = a.closest('details');
+          if (d) d.removeAttribute('open');
+        });
+      });
+      document.querySelectorAll('.nav-dd').forEach(function (dd) {
+        var trigger = dd.querySelector('.nav-dd-trigger');
+        function setState(open) { if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        dd.addEventListener('mouseenter', function () { setState(true); });
+        dd.addEventListener('mouseleave', function () { setState(false); });
+        dd.addEventListener('focusin', function () { setState(true); });
+        dd.addEventListener('focusout', function () {
+          setTimeout(function () { setState(dd.contains(document.activeElement)); }, 0);
+        });
+      });
+      document.querySelectorAll('.nav-dd-trigger').forEach(function (t) {
+        t.addEventListener('click', function () {
+          setTimeout(function () { t.blur(); }, 0);
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('details[open]').forEach(function (d) { d.removeAttribute('open'); });
+          var active = document.activeElement;
+          if (active && active.closest && active.closest('.nav-dd')) active.blur();
+        }
+      });
+      document.addEventListener('click', function (e) {
+        document.querySelectorAll('details[open]').forEach(function (d) {
+          if (!d.contains(e.target)) d.removeAttribute('open');
+        });
+        var active = document.activeElement;
+        if (active && active.closest && active.closest('.nav-dd') && !active.closest('.nav-dd').contains(e.target)) {
+          active.blur();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
