@@ -81,6 +81,16 @@
   .kontakt-row dd { color: var(--ink); overflow-wrap: anywhere; margin: 0; }
   .kontakt-row dd a { color: var(--blue); text-decoration: none; font-weight: 600; }
   .kontakt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+
+  .btn-copy {
+    appearance: none; font: inherit; cursor: pointer; display: inline-block;
+    padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+    background: #fff; color: var(--blue); border: 1px solid var(--blue);
+    transition: background-color 0.18s ease;
+  }
+  .btn-copy:hover, .btn-copy.copied { background: #eef2ff; }
+  .kontakt-hint { margin-top: 16px; font-size: 0.84rem; color: var(--ink-faint); line-height: 1.45; }
+
   .kontakt-more { color: var(--ink-soft); font-size: 0.92rem; text-decoration: none; }
   body.modal-open { overflow: hidden; }
   @media (max-width: 900px) {
@@ -360,9 +370,13 @@
       <button type="button" class="kontakt-close" id="kontakt-close" aria-label="Kontakt-Popup schliessen">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
       </button>
-      <div class="kicker">Direkter Draht</div>
-      <h2 id="kontakt-dialog-title">Kontakt</h2>
-      <p class="kontakt-lead">Sie sprechen direkt mit Raphael Blümli — ohne Umwege über Vertrieb oder Projektmanagement.</p>
+            <div class="kicker">Kontakt</div>
+      <h2 id="kontakt-dialog-title">Sprechen Sie mit uns</h2>
+      <p class="kontakt-lead">
+        Für eine erste unverbindliche Besprechung oder eine konkrete Anfrage
+        erreichen Sie uns am besten per E-Mail. Ihre Nachricht geht direkt an
+        Raphael Blümli — ohne Vertriebsumwege.
+      </p>
       <dl class="kontakt-list">
         <div class="kontakt-row">
           <dt>E-Mail</dt>
@@ -371,8 +385,9 @@
       </dl>
       <div class="kontakt-actions">
         <a class="btn btn-primary" href="mailto:info@bluemlicloudworks.ch">E-Mail schreiben</a>
-        <a class="kontakt-more" href="/ueber.html">Mehr über uns →</a>
+        <button type="button" class="btn-copy" id="kontakt-copy">Adresse kopieren</button>
       </div>
+      <p class="kontakt-hint">Kein E-Mail-Programm eingerichtet? Die Adresse lässt sich direkt kopieren und in Ihr Webmail einfügen.</p>
     </div>
   </dialog>
     <script>
@@ -444,6 +459,42 @@
         var active = document.activeElement;
         if (active && active.closest && active.closest('.nav-dd') && !active.closest('.nav-dd').contains(e.target)) {
           active.blur();
+        }
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('kontakt-copy');
+      if (!btn) return;
+      var label = btn.textContent;
+      var timer = null;
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      btn.addEventListener('click', function () {
+        var done = function (ok) {
+          btn.textContent = ok ? 'Kopiert ✓' : 'info@bluemlicloudworks.ch';
+          btn.classList.add('copied');
+          clearTimeout(timer);
+          timer = setTimeout(function () { btn.textContent = label; btn.classList.remove('copied'); }, 2400);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText('info@bluemlicloudworks.ch').then(
+            function () { done(true); },
+            function () { done(fallbackCopy('info@bluemlicloudworks.ch')); }
+          );
+        } else {
+          done(fallbackCopy('info@bluemlicloudworks.ch'));
         }
       });
     })();
