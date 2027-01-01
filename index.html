@@ -155,26 +155,89 @@
     .menu { display: block; }
   }
 
-  /* ---------- Hero mit WebGL-Visual ---------- */
+  /* ---------- Hero: Aussage links, Auswahl-Kacheln rechts, WebGL unter Text ---------- */
   .hero {
-    display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px;
-    align-items: center; padding: 72px 0 64px;
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    grid-template-areas: "text tiles" "visual tiles";
+    column-gap: 56px; row-gap: 20px;
+    align-items: start;
+    padding: 64px 0 56px;
+  }
+  .hero-text { grid-area: text; }
+  .hero-tiles {
+    grid-area: tiles; align-self: stretch;
+    display: flex; flex-direction: column; justify-content: center; gap: 20px;
   }
   .kicker {
     display: inline-flex; align-items: center; gap: 8px;
     font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2.5px;
-    color: var(--blue); margin-bottom: 22px;
+    color: var(--blue); margin-bottom: 20px;
   }
   .kicker::before { content: ""; width: 26px; height: 1.5px; background: var(--blue); }
   .hero h1 {
-    font-size: clamp(2.1rem, 5.4vw, 3.4rem);
-    line-height: 1.12; letter-spacing: -0.02em; font-weight: 700;
-    max-width: 16ch; margin-bottom: 24px;
+    font-size: clamp(2.5rem, 5vw, 3.9rem);
+    line-height: 1.08; letter-spacing: -0.03em; font-weight: 700;
+    max-width: 15ch; margin-bottom: 22px;
   }
-  .hero h1 em { font-style: normal; color: var(--blue); }
-  .hero p { color: var(--ink-soft); font-size: 1.12rem; max-width: 58ch; }
+  .hero h1 em { font-style: normal; color: var(--blue); white-space: nowrap; }
+  .hero p { color: var(--ink-soft); font-size: 1.12rem; max-width: 52ch; }
+
+  .offer-tile {
+    appearance: none; width: 100%; text-align: left; cursor: pointer;
+    display: flex; flex-direction: column; gap: 10px;
+    background: #fff; color: var(--ink);
+    border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 28px 30px 26px;
+    font: inherit;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  }
+  .offer-tile:hover {
+    border-color: #aebbf0;
+    box-shadow: 0 12px 30px rgba(28, 26, 23, 0.07);
+    transform: translateY(-2px);
+  }
+  .offer-tile:focus-visible {
+    outline: 3px solid rgba(43, 74, 203, 0.3);
+    outline-offset: 3px;
+  }
+  .offer-tile[aria-selected="true"] {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 1px var(--blue), 0 16px 36px rgba(43, 74, 203, 0.11);
+  }
+  .offer-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .offer-tile-kicker {
+    display: block; font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.8px; color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .offer-tile-title {
+    display: block; font-size: 1.75rem; font-weight: 700;
+    letter-spacing: -0.02em; line-height: 1.2; color: var(--ink);
+  }
+  .offer-tile-arrow {
+    flex: none; width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid var(--line); color: var(--ink-soft);
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+  .offer-tile[aria-selected="true"] .offer-tile-arrow {
+    background: var(--blue); border-color: var(--blue); color: #fff;
+  }
+  .offer-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .offer-tags > span {
+    font-size: 0.88rem; line-height: 1.4; color: var(--ink-soft);
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 999px; padding: 5px 13px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .offer-tile { transition: none; }
+    .offer-tile:hover { transform: none; }
+  }
+
   .hero-visual {
-    position: relative; height: 440px; min-width: 0;
+    grid-area: visual; position: relative;
+    height: 350px; min-width: 0; max-width: 620px;
   }
   .hero-visual canvas { position: absolute; inset: 0; display: block; }
   .node-label {
@@ -189,17 +252,22 @@
     align-items: center; justify-content: center;
   }
   @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; gap: 18px; padding: 48px 0 44px; }
-    .hero-visual { height: 320px; order: 2; }
+    .hero {
+      grid-template-columns: 1fr;
+      grid-template-areas: "text" "tiles" "visual";
+      row-gap: 28px; padding: 44px 0 40px;
+    }
+    .hero-tiles { gap: 14px; }
+    .offer-tile { padding: 22px 22px 20px; }
+    .offer-tile-title { font-size: 1.45rem; }
+    .hero-visual { height: 300px; max-width: none; margin-top: 4px; }
   }
 
-  /* ---------- Sections (Full-Bleed mit abwechselnden Bändern) ---------- */
-  section { padding: 72px 2000px; margin: 0 -2000px; }
-  #dienstleistungen { background: #fff; }
-  #werkstatt { background: var(--paper-soft); }
-  #produkt { background: #fff; }
-  #ueber { background: var(--paper-soft); }
-  #kontakt { background: #fff; }
+  /* ---------- Ausgewählter Abschnitt (Tabpanels) ---------- */
+  [hidden] { display: none !important; }
+  section[role="tabpanel"] { outline: none; }
+  section { padding: 68px 2000px; margin: 0 -2000px; scroll-margin-top: 76px; }
+  #dienstleistungen, #produkt { background: #fff; border-top: 1px solid var(--line); }
   .sec-head { margin-bottom: 20px; }
   .sec-head h2 { font-size: 1.55rem; letter-spacing: -0.01em; }
   .sec-lead {
@@ -275,49 +343,10 @@
     color: var(--amber); font-weight: 700; font-size: 1.2rem;
   }
 
-  /* ---------- Werkstatt-Teaser ---------- */
-  .journal-links { border-top: 1px solid var(--line); }
-  .journal-link {
-    display: grid; grid-template-columns: 132px 1fr 22px; gap: 20px;
-    align-items: center; padding: 20px 2px; border-bottom: 1px solid var(--line);
-    color: var(--ink); text-decoration: none;
-  }
-  .journal-link .journal-type {
-    color: var(--ink-faint); font-size: 0.72rem; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 1px;
-  }
-  .journal-link h3 { font-size: 1rem; line-height: 1.45; font-weight: 600; }
-  .journal-link .journal-arrow { color: var(--blue); font-size: 1.2rem; }
-  .journal-link:hover h3 { color: var(--blue); }
-  .journal-link.is-soon { cursor: default; }
-  .journal-link.is-soon h3 { color: var(--ink-soft); }
-  .journal-link.is-soon .journal-type { color: var(--ink-faint); opacity: 0.75; }
-  .journal-link .journal-badge {
-    justify-self: end; white-space: nowrap;
-    font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 1.2px; color: var(--amber);
-    border: 1px solid var(--amber); border-radius: 999px; padding: 4px 10px;
-  }
-  @media (max-width: 600px) {
-    .journal-link { grid-template-columns: 1fr 18px; gap: 5px 14px; }
-    .journal-link .journal-type { grid-column: 1; }
-    .journal-link h3 { grid-column: 1; }
-    .journal-link .journal-arrow { grid-column: 2; grid-row: 1 / 3; }
-    .journal-link .journal-badge { grid-column: 1; justify-self: start; margin-top: 4px; }
-  }
-
-
-  .about p { color: var(--ink-soft); max-width: 62ch; margin-bottom: 14px; }
-  .about .flower-note {
-    background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--amber);
-    padding: 18px 22px; border-radius: 0 10px 10px 0; margin-top: 22px;
-    font-size: 0.95rem; color: var(--ink-soft);
-  }
-
-  /* ---------- Kontakt / Footer ---------- */
-  .contact a { color: var(--blue); text-decoration: none; }
-  .contact a:hover { text-decoration: underline; }
-  footer { border-top: 1px solid var(--line); padding: 56px 0 42px; }
+  /* ---------- Footer / Kontakt-Anker ---------- */
+  footer { border-top: 1px solid var(--line); padding: 56px 0 42px; scroll-margin-top: 90px; }
+  footer a { text-decoration: none; }
+  .footer-col a[href^="mailto"] { color: var(--blue); }
   .footer-grid {
     display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr;
     gap: 36px; margin-bottom: 44px;
@@ -413,15 +442,52 @@
 
     <div class="hero">
       <div class="hero-text">
-        <div class="kicker">KI-Beratung · Datenarchitektur · Schweiz</div>
-        <h1>Wir machen KI nützlich — mit den passenden <em>Prozessen und Daten</em>.</h1>
+        <div class="kicker">bluemli cloudworks · Schweiz</div>
+        <h1>Wir machen <em>KI-Beratung</em>, Prozesse und Daten.</h1>
         <p>
-          bluemli cloudworks berät Unternehmen bei KI-nativen Geschäftsprozessen,
-          der Integration von KI in bestehende Abläufe und der Datenarchitektur
-          dahinter. Nach genau diesem Prinzip entsteht auch unsere eigene Plattform
-          <strong>horaria</strong> — aus langjähriger Praxis im öffentlichen Verkehr.
+          KI-Integration in bestehende Abläufe und die Datenarchitektur dahinter —
+          pragmatisch, offen und aus der Praxis.
         </p>
       </div>
+
+      <div class="hero-tiles" role="tablist" aria-label="Angebot wählen" aria-orientation="vertical">
+        <button class="offer-tile" type="button" role="tab" id="tab-dienstleistungen"
+                aria-controls="dienstleistungen" aria-selected="true">
+          <span class="offer-tile-top">
+            <span>
+              <span class="offer-tile-kicker">Beratung &amp; Umsetzung</span>
+              <span class="offer-tile-title">Dienstleistungen</span>
+            </span>
+            <span class="offer-tile-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9"/></svg>
+            </span>
+          </span>
+          <span class="offer-tags" aria-hidden="true">
+            <span>KI-native Prozesse</span>
+            <span>KI-Integration</span>
+            <span>Datenarchitektur</span>
+          </span>
+        </button>
+
+        <button class="offer-tile" type="button" role="tab" id="tab-horaria"
+                aria-controls="produkt" aria-selected="false" tabindex="-1">
+          <span class="offer-tile-top">
+            <span>
+              <span class="offer-tile-kicker">Eigene Plattform · ÖV</span>
+              <span class="offer-tile-title">horaria</span>
+            </span>
+            <span class="offer-tile-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9"/></svg>
+            </span>
+          </span>
+          <span class="offer-tags" aria-hidden="true">
+            <span>Fahrplanplanung</span>
+            <span>Umläufe</span>
+            <span>Dienstplanung</span>
+          </span>
+        </button>
+      </div>
+
       <div class="hero-visual" id="hero-visual" aria-hidden="true">
         <span class="node-label" data-node="0">Aufgabe</span>
         <span class="node-label" data-node="1">KI-Agent</span>
@@ -439,7 +505,7 @@
       </div>
     </div>
 
-    <section id="dienstleistungen">
+    <section id="dienstleistungen" role="tabpanel" aria-labelledby="tab-dienstleistungen">
       <div class="sec-head">
         <h2>Dienstleistungen</h2>
       </div>
@@ -512,38 +578,7 @@
       </div>
     </section>
 
-    <section id="werkstatt">
-      <div class="sec-head">
-        <h2>Werkstatt — Notizen zu KI &amp; Prozessen</h2>
-      </div>
-      <p class="sec-lead">
-        Mit konkreten Modellen und Checklisten statt allgemeiner KI-Neuigkeiten —
-        direkt aus unserer Praxis.
-      </p>
-      <div class="journal-links">
-        <div class="journal-link is-soon">
-          <span class="journal-type">Datenarchitektur</span>
-          <h3>Was ist ein Business Object Model – und warum macht es KI erst nützlich?</h3>
-          <span class="journal-badge">Folgt in Kürze</span>
-        </div>
-        <a class="journal-link" href="werkstatt/ki-nativer-prozess.html">
-          <span class="journal-type">KI-native Prozesse</span>
-          <h3>Wie wird aus einem Geschäftsprozess ein KI-nativer Prozess?</h3>
-          <span class="journal-arrow" aria-hidden="true">→</span>
-        </a>
-        <div class="journal-link is-soon">
-          <span class="journal-type">Orientierung</span>
-          <h3>Sieben Kriterien, ob sich ein Prozess für KI-Agenten eignet</h3>
-          <span class="journal-badge">Folgt in Kürze</span>
-        </div>
-      </div>
-      <p style="margin-top: 22px;">
-        <a href="werkstatt.html" style="color: var(--blue); text-decoration: none; font-weight: 600;">
-          Alle Werkstatt-Beiträge →</a>
-      </p>
-    </section>
-
-    <section id="produkt">
+    <section id="produkt" role="tabpanel" aria-labelledby="tab-horaria">
       <div class="sec-head">
         <h2>horaria — unsere eigene Plattform</h2>
       </div>
@@ -576,36 +611,7 @@
       </div>
     </section>
 
-    <section class="about" id="ueber">
-      <div class="sec-head">
-        <h2>Über bluemli cloudworks</h2>
-      </div>
-      <p style="color: var(--ink-soft); max-width: 62ch; margin-bottom: 14px;">
-        bluemli cloudworks ist eine Ein-Personen-Firma — bewusst klein, bewusst
-        unabhängig. Sie arbeiten direkt mit der Person dahinter, ohne Umwege
-        über Vertrieb oder Projektmanagement.
-      </p>
-      <div class="flower-note">
-        <strong>Ein Prinzip:</strong> Own your data, own your tools.
-        Alles, was wir für uns selbst bauen, gilt auch für unsere Kunden.
-      </div>
-      <p style="margin-top: 22px;">
-        <a href="ueber.html" style="color: var(--blue); text-decoration: none; font-weight: 600;">
-          Mehr über Raphael Blümli →</a>
-      </p>
-    </section>
-
-    <section class="contact" id="kontakt">
-      <div class="sec-head">
-        <h2>Kontakt</h2>
-      </div>
-      <p style="color: var(--ink-soft);">
-        E-Mail: <a href="mailto:info@bluemlicloudworks.ch">info@bluemlicloudworks.ch</a><br>
-        Produkt: <a href="https://horaria.ch">horaria.ch</a>
-      </p>
-    </section>
-
-    <footer>
+    <footer id="kontakt">
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="/">
@@ -665,6 +671,71 @@
         });
       }
     });
+    // Angebot-Kacheln: schalten den Abschnitt darunter um (Tabs)
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.offer-tile[role="tab"]'));
+      if (!tabs.length) return;
+      var panels = tabs.map(function (tab) {
+        return document.getElementById(tab.getAttribute('aria-controls'));
+      });
+
+      function selectPanel(id) {
+        tabs.forEach(function (tab, i) {
+          var active = tab.getAttribute('aria-controls') === id;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.tabIndex = active ? 0 : -1;
+          if (panels[i]) panels[i].hidden = !active;
+        });
+      }
+
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () {
+          selectPanel(tab.getAttribute('aria-controls'));
+        });
+        tab.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+          else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+          else if (e.key === 'Home') next = tabs[0];
+          else if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (next) {
+            e.preventDefault();
+            next.focus();
+            selectPanel(next.getAttribute('aria-controls'));
+          }
+        });
+      });
+
+      function panelForHash(hash) {
+        if (hash === '#dienstleistungen') return 'dienstleistungen';
+        if (hash === '#produkt') return 'produkt';
+        return null;
+      }
+
+      // Startzustand (ohne JS bleiben beide Abschnitte sichtbar)
+      selectPanel(panelForHash(location.hash) || 'dienstleistungen');
+
+      // Nav- und Footer-Links auf Abschnitte schalten erst das Panel frei und scrollen dann
+      document.querySelectorAll('a[href="#dienstleistungen"], a[href="#produkt"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          var hash = link.getAttribute('href');
+          var id = panelForHash(hash);
+          selectPanel(id);
+          var target = document.getElementById(id);
+          if (target) {
+            var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+            history.pushState(null, '', hash);
+          }
+        });
+      });
+
+      window.addEventListener('hashchange', function () {
+        var id = panelForHash(location.hash);
+        if (id) selectPanel(id);
+      });
+    })();
     // Header: beim Runterscrollen ausblenden, beim Hochscrollen wieder einblenden
     (function () {
       var header = document.querySelector('header');
