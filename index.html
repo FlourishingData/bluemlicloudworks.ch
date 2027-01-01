@@ -35,25 +35,25 @@
     min-height: 100vh; min-height: 100svh;
     position: relative;
   }
-  /* ---------- Dezenter, langsam bewegter Hero-Hintergrund (reines CSS, ohne JS) ---------- */
+  /* ---------- Dezente Botanik-Linien im Hero (reines CSS, ohne JS) ---------- */
   .hero-backdrop {
     position: absolute; top: 0; left: 0; right: 0; height: 100vh; height: 100svh;
     min-height: 660px; overflow: hidden; pointer-events: none; z-index: 0;
   }
   .hero-backdrop-layer {
-    position: absolute; inset: -4%;
-    background-repeat: no-repeat; background-position: center; background-size: cover;
+    position: absolute; inset: -14px; transform-origin: 50% 100%;
+    background-repeat: no-repeat; background-position: center; background-size: 100% 100%;
     will-change: transform;
   }
-  .hero-backdrop-a { animation: heroDriftA 46s ease-in-out infinite alternate; }
-  .hero-backdrop-b { animation: heroDriftB 62s ease-in-out infinite alternate; }
-  @keyframes heroDriftA {
-    from { transform: translate3d(-14px, -8px, 0) scale(1); }
-    to { transform: translate3d(16px, 10px, 0) scale(1.04); }
+  .hero-backdrop-a { animation: botanicalSwayA 19s ease-in-out infinite alternate; }
+  .hero-backdrop-b { animation: botanicalSwayB 27s ease-in-out infinite alternate; }
+  @keyframes botanicalSwayA {
+    from { transform: rotate(-0.65deg) translateY(0); }
+    to { transform: rotate(0.65deg) translateY(-3px); }
   }
-  @keyframes heroDriftB {
-    from { transform: translate3d(12px, 8px, 0) scale(1.03); }
-    to { transform: translate3d(-14px, -10px, 0) scale(1); }
+  @keyframes botanicalSwayB {
+    from { transform: rotate(0.5deg) translateY(-2px); }
+    to { transform: rotate(-0.55deg) translateY(0); }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-backdrop-layer { animation: none; will-change: auto; }
@@ -430,8 +430,8 @@
 </head>
 <body>
   <div class="hero-backdrop" aria-hidden="true">
-    <div class="hero-backdrop-layer hero-backdrop-a" style="background-image: url('assets/hero-waves-a.svg');"></div>
-    <div class="hero-backdrop-layer hero-backdrop-b" style="background-image: url('assets/hero-waves-b.svg');"></div>
+    <div class="hero-backdrop-layer hero-backdrop-b" style="background-image: url('assets/hero-botanical-b.svg');"></div>
+    <div class="hero-backdrop-layer hero-backdrop-a" style="background-image: url('assets/hero-botanical-a.svg');"></div>
   </div>
   <div class="notice">Diese Website befindet sich im Aufbau — Inhalte werden laufend ergänzt.</div>
 
