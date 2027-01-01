@@ -45,10 +45,15 @@
     background-repeat: no-repeat; background-position: center; background-size: cover;
     will-change: transform;
   }
-  .hero-backdrop-a { animation: heroDriftA 26s ease-in-out infinite alternate; }
+  .hero-backdrop-a { animation: heroDriftA 24s ease-in-out infinite alternate; }
+  .hero-backdrop-b { animation: heroDriftB 34s ease-in-out infinite alternate; }
   @keyframes heroDriftA {
     from { transform: translate3d(-20px, -12px, 0) scale(1.02); }
     to { transform: translate3d(20px, 14px, 0) scale(1.07); }
+  }
+  @keyframes heroDriftB {
+    from { transform: translate3d(18px, 12px, 0) scale(1.06); }
+    to { transform: translate3d(-18px, -12px, 0) scale(1.02); }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -442,7 +447,8 @@
 </head>
 <body>
   <div class="hero-backdrop" aria-hidden="true">
-    <div class="hero-backdrop-layer hero-backdrop-a" style="background-image: url('assets/hero-net-a.svg?v=3');"></div>
+    <div class="hero-backdrop-layer hero-backdrop-a" style="background-image: url('assets/hero-net-a.svg?v=4');"></div>
+    <div class="hero-backdrop-layer hero-backdrop-b" style="background-image: url('assets/hero-net-b.svg?v=4');"></div>
   </div>
   <div class="notice">Diese Website befindet sich im Aufbau — Inhalte werden laufend ergänzt.</div>
 
