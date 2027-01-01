@@ -287,7 +287,7 @@
         </div>
       </div>
       <div class="footer-legal">
-        <span>© 2026 bluemli cloudworks · Alle Rechte vorbehalten</span>
+        <span>© <span data-current-year>2027</span> bluemli cloudworks · Alle Rechte vorbehalten</span>
         <span><a href="impressum.html">Impressum</a> · <b>Datenschutz</b></span>
       </div>
     </footer>
@@ -327,6 +327,12 @@
           d.removeAttribute('open');
         });
       }
+    });
+  </script>
+  <script>
+    // Copyright-Jahr automatisch aktuell halten
+    document.querySelectorAll('[data-current-year]').forEach(function (el) {
+      el.textContent = new Date().getFullYear();
     });
   </script>
 </body>
