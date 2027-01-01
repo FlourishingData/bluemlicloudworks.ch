@@ -197,6 +197,12 @@
     body > header, header, .nav-dd-panel, .nav-dd .dd-chevron { transition: none; }
   }
 
+
+  /* Aktiver Navigationszustand */
+  .nav-dd-trigger.is-active { color: var(--blue) !important; font-weight: 600; }
+  .nav-dd-panel a.is-current { background: #eef2ff; color: var(--blue); font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+  .nav-dd-panel a.is-current::after { content: "✓"; font-size: 0.85rem; color: var(--blue); }
+  .menu-panel a.menu-sub.is-current { color: var(--blue); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -214,14 +220,14 @@
       </a>
       <nav class="nav-desktop" aria-label="Hauptnavigation">
         <div class="nav-dd">
-          <a class="nav-dd-trigger" href="/#dienstleistungen" aria-haspopup="true" aria-expanded="false">
+          <a class="nav-dd-trigger is-active" href="/#dienstleistungen" aria-current="location" aria-haspopup="true" aria-expanded="false">
             Dienstleistungen
             <svg class="dd-chevron" width="11" height="11" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
           </a>
           <div class="nav-dd-panel">
             <a href="/dienstleistungen/ki-native-prozesse.html">KI-native Geschäftsprozesse</a>
             <a href="/dienstleistungen/ki-integration.html">KI-Integration</a>
-            <a href="/dienstleistungen/datenarchitektur.html">Datenarchitektur</a>
+            <a class="is-current" href="/dienstleistungen/datenarchitektur.html" aria-current="page">Datenarchitektur</a>
             <a class="dd-all" href="/#dienstleistungen">Alle Dienstleistungen →</a>
           </div>
         </div>
@@ -253,7 +259,7 @@
           <a href="/#dienstleistungen">Dienstleistungen</a>
           <a class="menu-sub" href="/dienstleistungen/ki-native-prozesse.html">KI-native Geschäftsprozesse</a>
           <a class="menu-sub" href="/dienstleistungen/ki-integration.html">KI-Integration</a>
-          <a class="menu-sub" href="/dienstleistungen/datenarchitektur.html">Datenarchitektur</a>
+          <a class="menu-sub is-current" href="/dienstleistungen/datenarchitektur.html" aria-current="page">Datenarchitektur</a>
           <a href="/werkstatt.html">Werkstatt</a>
           <a href="/#produkt">horaria</a>
           <a href="/ueber.html">Über</a>
@@ -340,7 +346,7 @@
   <div style="width:100%;max-width:1120px;margin:0 auto;padding:0 32px;">
     <footer>
       <div class="footer-bar">
-        <span>© <span data-current-year>2027</span> bluemli cloudworks · Schweiz</span>
+        <span>© <span data-current-year>2027</span> bluemli cloudworks</span>
         <nav class="footer-links" aria-label="Rechtliche Informationen">
           <a href="/impressum.html">Impressum</a>
           <a href="/datenschutz.html">Datenschutz</a>

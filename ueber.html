@@ -289,6 +289,12 @@
     body > header, header, .nav-dd-panel, .nav-dd .dd-chevron { transition: none; }
   }
 
+
+  /* Aktiver Navigationszustand */
+  .nav-dd-trigger.is-active { color: var(--blue) !important; font-weight: 600; }
+  .nav-dd-panel a.is-current { background: #eef2ff; color: var(--blue); font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+  .nav-dd-panel a.is-current::after { content: "✓"; font-size: 0.85rem; color: var(--blue); }
+  .menu-panel a.menu-sub.is-current { color: var(--blue); font-weight: 700; }
 </style>
 </head>
 <body>
