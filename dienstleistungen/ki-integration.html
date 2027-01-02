@@ -27,17 +27,14 @@
   .crumb { padding: 28px 0 0; font-size: 0.88rem; color: var(--ink-faint); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .crumb a { color: var(--ink-soft); text-decoration: none; }
   .crumb a:hover { color: var(--blue); }
-  .service-top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 36px 0 56px; }
+  .service-top { padding: 30px 0 44px; max-width: 780px; }
   .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 2px; color: var(--blue); margin-bottom: 16px; font-weight: 600; }
   .kicker::before { content: ""; width: 24px; height: 1.5px; background: var(--blue); }
   h1 { font-size: clamp(2.1rem, 4.2vw, 3.15rem); line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 20px; }
   .lead { font-size: 1.12rem; color: var(--ink-soft); margin-bottom: 28px; max-width: 52ch; }
-  .hero-img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); background: var(--paper-soft); display: block; }
   .btn { display: inline-block; padding: 11px 24px; border-radius: 9px; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
   .btn-primary { background: var(--blue); color: #fff; border: 1px solid var(--blue); }
   .btn-primary:hover { background: var(--blue-deep); }
-  .btn-ghost { color: var(--blue); border: 1px solid var(--blue); margin-left: 10px; background: #fff; }
-  .btn-ghost:hover { background: #eef2ff; }
   .detail-section { padding: 48px 0; border-top: 1px solid var(--line); }
   .detail-section h2 { font-size: 1.65rem; letter-spacing: -0.015em; margin-bottom: 18px; }
   .detail-section > p { color: var(--ink-soft); max-width: 68ch; margin-bottom: 14px; font-size: 1.03rem; }
@@ -293,13 +290,10 @@
     <main>
       <div class="service-top">
         <div>
-          <div class="kicker">Dienstleistung · bluemli cloudworks</div>
           <h1>KI-Integration</h1>
           <p class="lead">Die KI erhält Zugang zu den Informationen und Werkzeugen, die Ihr Team ohnehin verwendet — etwa E-Mail, Dokumente, Datenbanken oder Fachanwendungen. Die Lösung bleibt möglichst offen und an Ihre Systeme anpassbar.</p>
           <a class="btn btn-primary" href="#kontakt">Kontakt aufnehmen</a>
-          <a class="btn btn-ghost" href="/#dienstleistungen">Alle Dienstleistungen</a>
         </div>
-        <img class="hero-img" src="../assets/dienstleistung-integration.webp" alt="Zentrales KI-Modul mit Verbindungen zu E-Mail, Dokumenten, Datenbank, Kalender und Fachanwendung" width="1200" height="800">
       </div>
 
       <section class="detail-section" aria-labelledby="ziel-h2">
