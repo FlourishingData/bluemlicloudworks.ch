@@ -82,14 +82,17 @@
   .kontakt-row dd a { color: var(--blue); text-decoration: none; font-weight: 600; }
   .kontakt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 
-  .btn-copy {
-    appearance: none; font: inherit; cursor: pointer; display: inline-block;
-    padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
-    background: #fff; color: var(--blue); border: 1px solid var(--blue);
-    transition: background-color 0.18s ease;
+  .kontakt-email-cell { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .copy-btn {
+    appearance: none; flex: none; width: 32px; height: 32px; border-radius: 8px;
+    border: 1px solid transparent; background: transparent; color: var(--ink-faint);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   }
-  .btn-copy:hover, .btn-copy.copied { background: #eef2ff; }
-  .kontakt-hint { margin-top: 16px; font-size: 0.84rem; color: var(--ink-faint); line-height: 1.45; }
+  .copy-btn:hover { background: var(--paper-soft); color: var(--blue); border-color: var(--line); }
+  .copy-btn:focus-visible { outline: 2px solid rgba(43, 74, 203, 0.3); outline-offset: 2px; }
+  .copy-btn.is-copied { color: #1a7f37; }
+
 
   .kontakt-more { color: var(--ink-soft); font-size: 0.92rem; text-decoration: none; }
   body.modal-open { overflow: hidden; }
@@ -379,14 +382,15 @@
       <dl class="kontakt-list">
         <div class="kontakt-row">
           <dt>E-Mail</dt>
-          <dd><a href="mailto:info@bluemlicloudworks.ch">info@bluemlicloudworks.ch</a></dd>
+          <dd class="kontakt-email-cell">
+            <a href="mailto:info@bluemlicloudworks.ch">info@bluemlicloudworks.ch</a>
+            <button type="button" class="copy-btn" aria-label="E-Mail-Adresse kopieren" title="E-Mail-Adresse kopieren"><svg class="icon-copy" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1.5 1.5 0 0 0-1.5-1.5h-5A1.5 1.5 0 0 0 2.5 3.5v5A1.5 1.5 0 0 0 4 10h1.5"/></svg></button>
+          </dd>
         </div>
       </dl>
       <div class="kontakt-actions">
         <a class="btn btn-primary" href="mailto:info@bluemlicloudworks.ch">E-Mail schreiben</a>
-        <button type="button" class="btn-copy" id="kontakt-copy">Adresse kopieren</button>
       </div>
-      <p class="kontakt-hint">Kein E-Mail-Programm eingerichtet? Die Adresse lässt sich direkt kopieren und in Ihr Webmail einfügen.</p>
     </div>
   </dialog>
     <script>
@@ -462,11 +466,13 @@
       });
     })();
   </script>
+  
   <script>
     (function () {
-      var btn = document.getElementById('kontakt-copy');
+      var btn = document.querySelector('.copy-btn');
       if (!btn) return;
-      var label = btn.textContent;
+      var original = '<svg class="icon-copy" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1.5 1.5 0 0 0-1.5-1.5h-5A1.5 1.5 0 0 0 2.5 3.5v5A1.5 1.5 0 0 0 4 10h1.5"/></svg>';
+      var check = '<svg class="icon-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8"/></svg>';
       var timer = null;
       function fallbackCopy(text) {
         var ta = document.createElement('textarea');
@@ -482,10 +488,16 @@
       }
       btn.addEventListener('click', function () {
         var done = function (ok) {
-          btn.textContent = ok ? 'Kopiert ✓' : 'info@bluemlicloudworks.ch';
-          btn.classList.add('copied');
+          if (!ok) return;
+          btn.innerHTML = check;
+          btn.classList.add('is-copied');
+          btn.title = 'Kopiert!';
           clearTimeout(timer);
-          timer = setTimeout(function () { btn.textContent = label; btn.classList.remove('copied'); }, 2400);
+          timer = setTimeout(function () {
+            btn.innerHTML = original;
+            btn.classList.remove('is-copied');
+            btn.title = 'E-Mail-Adresse kopieren';
+          }, 2000);
         };
         if (navigator.clipboard && window.isSecureContext) {
           navigator.clipboard.writeText('info@bluemlicloudworks.ch').then(
